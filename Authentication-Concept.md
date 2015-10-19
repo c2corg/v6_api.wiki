@@ -11,7 +11,7 @@ Originally we considered setting up an OAuth 1/2 provider, but because of the co
 
 ## Master key vs. RSA keys
 
-The advantage of RSA keys is that a client can verify the signature of a token with the public key. Because we are not planning to embed informations in the token (like the role), and because the server will be the one who does the last decision, we don't need to verify a token on the client-side. So, we will use a single master key, which is only known on the server.
+The advantage of RSA keys is that a client can verify the signature of a token with the public key. Since our only use case is to check the token server side, we will use a single master key, which is only known on the servers.
 
 ## Concept
 
