@@ -31,11 +31,12 @@ With [pyramid_jwtauth](https://github.com/ajkavanagh/pyramid_jwtauth) ([Example]
 
 * How to remove expired tokens from the database? (use Redis? use a task for Postgres?)
 * Where to store the master key in a safe manner?
-* ?
+* Generate CSRF and embed it, crypted, inside the token?
+* How to authenticate different domains by a unique auth service? Will the cookies be overwritten?
+* How to load a protected page like "http://site/admin" in the browser (no CSRF header)?
 
 ## Links
 
 * [Token renewal](http://stackoverflow.com/a/26834685/119937)
 * [Revoking tokens](http://stackoverflow.com/questions/30523238/best-practices-for-server-side-handling-of-jwt-tokens)
 * [Where to Store Your JWTs - Cookies vs HTML5 Web Storage](https://stormpath.com/blog/where-to-store-your-jwts-cookies-vs-html5-web-storage/)
-
