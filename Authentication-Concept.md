@@ -31,7 +31,7 @@ With [pyramid_jwtauth](https://github.com/ajkavanagh/pyramid_jwtauth) ([Example]
 
 * How to remove expired tokens from the database? (use Redis? use a task for Postgres?)
 * Where to store the master key in a safe manner?
-* Generate CSRF and embed it, crypted, inside the token?
+* Generate CSRF and embed it, crypted, inside the token? Check the referer instead?
 * How to authenticate different domains by a unique auth service? Will the cookies be overwritten?
 * How to load a protected page like "http://site/admin" in the browser (no CSRF header)?
 
