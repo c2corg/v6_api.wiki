@@ -15,25 +15,21 @@ Although we only plan to use very basic functionnality of JWT (opaque token, no 
 
 The advantage of RSA keys is that a client can verify the signature of a token with the public key. Since our only use case is to check the token server side, we will use a single master key, which is only known on the servers.
 
+## Cookies vs. token in web storage
+
+The main advantage of using cookies is to hide the token from javascript by using `HTTPOnly cookie`. However, special care is necessary on the server side to handle `CORS` and avoid CSRF vulnerabilities. A more complex setup being more difficult to understand and to actually secure, the simpler method of retrieving and storing the token was chosen. This method is also the one used by the smartphone application.
+
 ## Concept
 
-**For the website:** A user logins, the server sets the token on a cookie (with the HttpOnly flag, so that the cookie can not be read on the client-side with JavaScript). The expiration date on the token is set to 2 (?) weeks. To renew a token, the client can call a dedicated web-service (once per day?); the old token is invalidated. The expiration time and maybe other information would be available in a separate cookie, readable by client.
+A user logs in, the server creates a token with an (arbitrary) expiration date of 2 weeks. This token is sent in a JSON response together with information about expiration, roles, identity... To renew a token, the client can call a dedicated web-service; the old token is not invalidated to avoid concurrency issues.
 
-The token is stored in a database, so that it can be invalidated, notably when logging out.
-
-**For the mobile application:** The main difference is that the expiration data is set to never, so that a user only has to log in once. Also the token will not be transferred as cookie, but for example in the Authorization header (still to check what works best).
+The token stored in the database can be invalidated, notably when logging out.
+A cron removes expired cookies everyday.
 
 ## Implementation
 
 With [pyramid_jwtauth](https://github.com/ajkavanagh/pyramid_jwtauth) ([Example](https://github.com/tsauerwein/pyramid_jwtauth_sample/tree/token-in-cookie)).
 
-## Open questions
-
-* How to remove expired tokens from the database? (use Redis? use a task for Postgres?)
-* Where to store the master key in a safe manner?
-* Generate CSRF and embed it, crypted, inside the token? Check the referer instead?
-* How to authenticate different domains by a unique auth service? Will the cookies be overwritten?
-* How to load a protected page like "http://site/admin" in the browser (no CSRF header)?
 
 ## Links
 
