@@ -14,4 +14,4 @@ For the API we will need the following views:
 * `POST /images/upload` Expects a single image file, stores the file in a temporary folder and generates the thumbnails. Returns an identifier.
 * `POST /images/` Expects a list of image documents (identifier + image attributes). Moves the image files to the image service and creates the image documents. Returns a list of document ids.
 
-Additionally a clean-up tasks removes unused temporary images (e.g. not used for 1d).
+Additionally a clean-up task removes unused temporary images (e.g. not used for 1d).
