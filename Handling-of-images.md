@@ -1,4 +1,4 @@
-Images have a document stored in the database (like other document types). The file are stored in a file storage service hosted on our own servers (e.g. [Ceph](http://docs.ceph.com/docs/master/)).
+Images have a document stored in the database (like other document types). The files are stored in a file storage service hosted on our own servers (e.g. [Ceph](http://docs.ceph.com/docs/master/)).
 
 The image upload will work as follows:
 
