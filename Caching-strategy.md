@@ -35,7 +35,7 @@ Pages that request the data from the API on the server-side (e.g. the detail, hi
 
 For example `/waypoints/123` returns a single waypoint (though data from other documents is included in the response, e.g. of associated documents).
 
-* Set `ETAG` header which reflects the state/version of the document and all associated documents. The difficulty is to know the version of the documents, because the version of associated documents must also be taken into account.
+* Set `ETAG` header which reflects the state/version of the document and all associated documents. The difficulty is to know the version of the documents, because the version of associated documents must also be taken into account. The idea would be to save a version number for each document in the database. And every time the document or one of the associated documents changes, the version number is updated. The cache key would be `document_id - lang - version`, so that no invalidation of old cache entries is needed.
 * Use dogpile.cache to cache the response of the service.
 
 ### Services that return a list of documents
