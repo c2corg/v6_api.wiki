@@ -47,4 +47,10 @@ Services like the search or advanced search return a list of documents. It does 
 
 ### Varnish
 
-No special config should be needed if the caching headers are set?
+No special config should be needed if the caching headers are set correctly?
+
+## Remarks
+
+* Use mod_pagespeed or the equivalent for [nginx](http://modpagespeed.com/) to cache assets?
+* Use Redis as backend for dogpile.cache.
+
