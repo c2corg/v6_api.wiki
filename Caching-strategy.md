@@ -51,6 +51,6 @@ No special config should be needed if the caching headers are set correctly?
 
 ## Remarks
 
-* Use mod_pagespeed or the equivalent for [nginx](http://modpagespeed.com/) to cache assets?
+* Use [mod_pagespeed](http://modpagespeed.com/) or the equivalent for nginx to cache assets?
 * Use Redis as backend for dogpile.cache.
 
