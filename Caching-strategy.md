@@ -49,6 +49,8 @@ Services like the search or advanced search return a list of documents. It does 
 
 No special config should be needed if the caching headers are set correctly?
 
+## Caching images?
+
 ## Remarks
 
 * Use [mod_pagespeed](http://modpagespeed.com/) or the equivalent for nginx to cache assets?
