@@ -35,9 +35,9 @@ docker-compose up -d
 docker-compose ps
 
 # "tail -f" on one of the containers listed by the previous command:
-docker logs -f alpha3_ui_1
+docker logs -f demov6_ui_1
 
 # to grep logs from the past, or view haproxy access logs:
-docker exec -it alpha3_syslog_1 bash # chroot into the syslog container
+docker exec -it demov6_syslog_1 bash # chroot into the syslog container
 ls -lR /var/log/2016-* # then grep, tail, etc
 ```
