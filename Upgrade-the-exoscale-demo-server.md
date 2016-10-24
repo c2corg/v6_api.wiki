@@ -1,6 +1,6 @@
 ### Prepare the database backup
 ```
-ssh c2corgv6-demo.gis.internal sudo -u postgres pg_dump c2corg_main | \
+ssh c2corgv6-demo.gis.internal sudo -u postgres pg_dump -Fc c2corg_main | \
   ssh root@demo0.exoscale.infra.camptocamp.org "cat > /tmp/c2corg_main.`date +%Y-%m-%d`.dump"
 ```
 
