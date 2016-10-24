@@ -1,7 +1,7 @@
 ### Prepare the database backup
 ```
-ssh -A c2corgv6-demo sudo -u postgres pg_dump c2corg_main > c2corg_main.dump
-scp c2corg_main.dump root@demo0.exoscale.infra.camptocamp.org:/tmp/
+ssh c2corgv6-demo.gis.internal sudo -u postgres pg_dump c2corg_main | \
+  ssh root@demo0.exoscale.infra.camptocamp.org "cat > /tmp/c2corg_main.`date +%Y-%m-%d`.dump"
 ```
 
 ### Upgrate the demo server
@@ -24,7 +24,7 @@ docker pull c2corg/v6_images:latest
 docker-compose stop && docker-compose rm -f
 
 # Restore database from develpment server
-docker-compose run -i --user postgres postgresql pg_restore /tmp/c2corg_main.dump
+docker-compose run -i --user postgres postgresql pg_restore /tmp/c2corg_main.`date +%Y-%m-%d`.dump
 
 # Restart everything
 docker-compose up -d
