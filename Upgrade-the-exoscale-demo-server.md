@@ -3,7 +3,7 @@
 ssh c2corgv6-demo.gis.internal \
   sudo -u postgres pg_dump -Fc c2corg_main | \
 ssh root@demo0.exoscale.infra.camptocamp.org \
-  "cat > /tmp/c2corg_main.`date +%Y-%m-%d`.dump"
+  "cat > /root/c2corg_main.`date +%Y-%m-%d`.dump"
 ```
 
 ### Upgrate the demo server
@@ -26,7 +26,7 @@ docker pull c2corg/v6_images:latest
 docker-compose stop && docker-compose rm -f
 
 # Restore new database
-docker-compose run --rm -i --user postgres postgresql pg_restore /tmp/c2corg_main.`date +%Y-%m-%d`.dump
+docker-compose run --rm -i --user postgres postgresql pg_restore /root/c2corg_main.`date +%Y-%m-%d`.dump
 
 # Restart everything
 docker-compose up -d
