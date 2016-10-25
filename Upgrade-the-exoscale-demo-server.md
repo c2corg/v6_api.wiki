@@ -26,7 +26,8 @@ docker pull c2corg/v6_images:latest
 docker-compose stop && docker-compose rm -f
 
 # Restore new database
-docker-compose run --rm -i --user postgres postgresql pg_restore < /root/c2corg_main.`date +%Y-%m-%d`.dump
+cat /root/c2corg_main.`date +%Y-%m-%d`.dump | \
+  docker-compose run --rm --user postgres postgresql pg_restore
 
 # Restart everything
 docker-compose up -d
