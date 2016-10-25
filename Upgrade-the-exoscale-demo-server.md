@@ -26,8 +26,11 @@ docker pull c2corg/v6_images:latest
 docker-compose stop && docker-compose rm -f
 
 # Restore new database
+docker-compose up -d postgresql
+docker-compose exec --user postgres postgresql dropdb c2corg
+docker-compose exec --user postgres postgresql psql -c "CREATE DATABASE c2corg OWNER=\"www-data\" ENCODING='UTF8';"
 cat /root/c2corg_main.`date +%Y-%m-%d`.dump | \
-  docker-compose run --rm --user postgres postgresql pg_restore
+  docker exec -i --user postgres `docker-compose ps -q postgresql` pg_restore -d c2corg
 
 # Restart everything
 docker-compose up -d
