@@ -1,3 +1,5 @@
+## Upgrade API, UI and Images services
+
 ### Prepare the database backup
 ```
 ssh c2corgv6-demo.gis.internal \
@@ -44,4 +46,57 @@ docker logs -f demov6_ui_1
 # to grep logs from the past, or view haproxy access logs:
 docker exec -it demov6_syslog_1 bash # chroot into the syslog container
 ls -lR /var/log/2016-* # then grep, tail, etc
+```
+
+## Upgrade **discourse**
+
+### Stop discourse
+```
+root@discourse.exoscale.infra.camptocamp.org
+
+cd /var/discourse
+./launcher stop c2corgv6
+
+exit
+...
+```
+
+### Restore the new database
+```
+ssh root@demo0.exoscale.infra.camptocamp.org 
+
+cd /root/docker-stuff/composition/demov6/
+
+docker-compose exec --user postgres postgresql dropdb c2corg
+docker-compose exec --user postgres postgresql psql -c "CREATE DATABASE discourse OWNER=\"discourse\" ENCODING='UTF8';"
+cat /root/discourse.`date +%Y-%m-%d`.dump | \
+  docker exec -i --user postgres `docker-compose ps -q postgresql` pg_restore -d discourse
+
+exit
+...
+```
+
+### Restart discourse
+```
+root@discourse.exoscale.infra.camptocamp.org
+
+cd /var/discourse
+./launcher rebuild c2corgv6
+./launcher enter c2corgv6
+
+rails c
+
+SiteSetting.enable_sso = true
+SiteSetting.sso_url = "http://www.demov6.camptocamp.org/auth-sso"
+SiteSetting.logout_redirect = 'http://www.demov6.camptocamp.org/auth-sso?logout'
+SiteSetting.sso_secret="d836444a9e4084d5b224a60c208dce14"
+
+SiteSetting.sso_overrides_username = true
+SiteSetting.sso_overrides_name = true
+SiteSetting.sso_overrides_email= true
+
+SiteSetting.allow_index_in_robots_txt = false
+
+exit
+...
 ```
