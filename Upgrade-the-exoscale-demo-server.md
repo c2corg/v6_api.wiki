@@ -72,6 +72,9 @@ docker-compose exec --user postgres postgresql psql -c "CREATE DATABASE discours
 cat /root/discourse.`date +%Y-%m-%d`.dump | \
   docker exec -i --user postgres `docker-compose ps -q postgresql` pg_restore -d discourse
 
+# update table guidebook.documents_locales in c2corg database
+cat ~/update_topic_ids.sql | docker exec -i --user postgres demov6_postgresql_1 psql -d c2corg
+
 exit
 ...
 ```
@@ -81,8 +84,9 @@ exit
 ssh root@discourse.exoscale.infra.camptocamp.org
 
 cd /var/discourse
-./launcher rebuild c2corgv6
 ./launcher enter c2corgv6
+
+bundle exec rake db:migrate
 
 rails c
 
