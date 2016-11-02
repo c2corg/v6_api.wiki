@@ -78,7 +78,7 @@ exit
 
 ### Restart discourse
 ```
-root@discourse.exoscale.infra.camptocamp.org
+ssh root@discourse.exoscale.infra.camptocamp.org
 
 cd /var/discourse
 ./launcher rebuild c2corgv6
