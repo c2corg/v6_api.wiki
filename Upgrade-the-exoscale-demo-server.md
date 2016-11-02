@@ -52,7 +52,7 @@ ls -lR /var/log/2016-* # then grep, tail, etc
 
 ### Stop discourse
 ```
-root@discourse.exoscale.infra.camptocamp.org
+ssh root@discourse.exoscale.infra.camptocamp.org
 
 cd /var/discourse
 ./launcher stop c2corgv6
@@ -67,7 +67,7 @@ ssh root@demo0.exoscale.infra.camptocamp.org
 
 cd /root/docker-stuff/composition/demov6/
 
-docker-compose exec --user postgres postgresql dropdb c2corg
+docker-compose exec --user postgres postgresql dropdb discourse
 docker-compose exec --user postgres postgresql psql -c "CREATE DATABASE discourse OWNER=\"discourse\" ENCODING='UTF8';"
 cat /root/discourse.`date +%Y-%m-%d`.dump | \
   docker exec -i --user postgres `docker-compose ps -q postgresql` pg_restore -d discourse
