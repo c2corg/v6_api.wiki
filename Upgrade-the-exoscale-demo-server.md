@@ -108,3 +108,5 @@ SiteSetting.allow_index_in_robots_txt = false
 exit
 ...
 ```
+
+Note that topoguide public url should be added as an allowed host in Admin/Settings/Customize/Embedding.
