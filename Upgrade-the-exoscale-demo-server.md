@@ -83,13 +83,17 @@ exit
 ```
 ssh root@discourse.exoscale.infra.camptocamp.org
 
+# enter discourse container
 cd /var/discourse
 ./launcher enter c2corgv6
 
+# upgrade the database
 bundle exec rake db:migrate
 
+# enter rails console
 rails c
 
+# set SSO settings
 SiteSetting.enable_sso = true
 SiteSetting.sso_url = "http://www.demov6.camptocamp.org/auth-sso"
 SiteSetting.logout_redirect = 'http://www.demov6.camptocamp.org/auth-sso?logout'
