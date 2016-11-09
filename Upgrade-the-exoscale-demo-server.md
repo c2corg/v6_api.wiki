@@ -34,6 +34,9 @@ docker-compose exec --user postgres postgresql psql -c "CREATE DATABASE c2corg O
 cat /root/c2corg_main.`date +%Y-%m-%d`.dump | \
   docker exec -i --user postgres `docker-compose ps -q postgresql` pg_restore -d c2corg
 
+# Update the document_locale_topicid table
+cat update_topic_ids.sql | docker exec -i --user postgres demov6_postgresql_1 psql -d c2corg
+
 # Restart everything
 docker-compose up -d
 
