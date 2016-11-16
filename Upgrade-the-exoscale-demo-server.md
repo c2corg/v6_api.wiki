@@ -30,6 +30,9 @@ docker pull c2corg/v6_images:latest
 # Stop everything:
 docker-compose stop && docker-compose rm -f
 
+# purge old docker images (as we  do not have too much disk space)
+docker images --no-trunc | grep '<none>' | awk '{ print $3 }' | xargs -r docker rmi
+
 # Restore new database
 docker-compose up -d postgresql
 docker-compose exec --user postgres postgresql dropdb c2corg
