@@ -41,7 +41,7 @@ cat /root/c2corg.`date +%Y-%m-%d`.dump | \
   docker exec -i --user postgres `docker-compose ps -q postgresql` pg_restore -d c2corg
 
 # Update the document_locale_topicid table
-cat update_topic_ids.sql | docker exec -i --user postgres demov6_postgresql_1 psql -d c2corg
+cat /root/update_topic_ids.sql | docker exec -i --user postgres demov6_postgresql_1 psql -d c2corg
 
 # Restart everything
 docker-compose up -d
