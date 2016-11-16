@@ -37,7 +37,7 @@ docker images --no-trunc | grep '<none>' | awk '{ print $3 }' | xargs -r docker 
 docker-compose up -d postgresql
 docker-compose exec --user postgres postgresql dropdb c2corg
 docker-compose exec --user postgres postgresql psql -c "CREATE DATABASE c2corg OWNER=\"www-data\" ENCODING='UTF8';"
-cat /root/c2corg_main.`date +%Y-%m-%d`.dump | \
+cat /root/c2corg.`date +%Y-%m-%d`.dump | \
   docker exec -i --user postgres `docker-compose ps -q postgresql` pg_restore -d c2corg
 
 # Update the document_locale_topicid table
