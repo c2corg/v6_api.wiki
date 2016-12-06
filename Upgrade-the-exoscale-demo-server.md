@@ -78,7 +78,7 @@ export POSTGRESQL_CONTAINER=`docker-compose ps -q postgresql`
 
 docker exec --user postgres $POSTGRESQL_CONTAINER dropdb discourse
 docker exec --user postgres $POSTGRESQL_CONTAINER psql -c "CREATE DATABASE discourse OWNER=\"discourse\" ENCODING='UTF8';"
-cat /root/discourse.`date +%Y-%m-%d`.dump | \
+cat /root/backups/discourse.`date +%Y-%m-%d`.dump | \
   docker exec -i --user postgres $POSTGRESQL_CONTAINER pg_restore -d discourse
 
 # update table guidebook.documents_locales in c2corg database
