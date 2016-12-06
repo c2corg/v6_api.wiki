@@ -74,7 +74,7 @@ cd /root/docker-stuff/composition/demov6/
 export POSTGRESQL_CONTAINER=`docker-compose ps -q postgresql`
 
 # dump the current database (optional)
-# docker exec --user postgres $POSTGRESQL_CONTAINER pg_dump discourse > /root/backups/discourse_demo.`date +%Y-%m-%d`.dump
+# docker exec --user postgres $POSTGRESQL_CONTAINER pg_dump -Fc discourse > /root/backups/discourse_demo.`date +%Y-%m-%d`.dump
 
 docker exec --user postgres $POSTGRESQL_CONTAINER dropdb discourse
 docker exec --user postgres $POSTGRESQL_CONTAINER psql -c "CREATE DATABASE discourse OWNER=\"discourse\" ENCODING='UTF8';"
@@ -94,7 +94,8 @@ ssh root@discourse.exoscale.infra.camptocamp.org
 
 # enter discourse container
 cd /var/discourse
-./launcher enter c2corgv6
+./launcher start demov6_discourse
+./launcher enter demov6_discourse
 
 # upgrade the database
 bundle exec rake db:migrate
@@ -113,6 +114,8 @@ SiteSetting.sso_overrides_name = true
 SiteSetting.sso_overrides_email= true
 
 SiteSetting.allow_index_in_robots_txt = false
+
+SiteSetting.global_notice = "Site de démo : tous les nouveaux posts et modifications seront supprimés."
 
 exit
 ...
