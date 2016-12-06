@@ -60,7 +60,7 @@ ls -lR /var/log/2016-* # then grep, tail, etc
 ssh root@discourse.exoscale.infra.camptocamp.org
 
 cd /var/discourse
-./launcher stop c2corgv6
+./launcher stop demov6_discourse
 
 exit
 ...
@@ -71,14 +71,18 @@ exit
 ssh root@demo0.exoscale.infra.camptocamp.org 
 
 cd /root/docker-stuff/composition/demov6/
+export POSTGRESQL_CONTAINER=`docker-compose ps -q postgresql`
 
-docker-compose exec --user postgres postgresql dropdb discourse
-docker-compose exec --user postgres postgresql psql -c "CREATE DATABASE discourse OWNER=\"discourse\" ENCODING='UTF8';"
+# dump the current database (optional)
+# docker exec --user postgres $POSTGRESQL_CONTAINER pg_dump discourse > /root/backups/discourse_demo.`date +%Y-%m-%d`.dump
+
+docker exec --user postgres $POSTGRESQL_CONTAINER dropdb discourse
+docker exec --user postgres $POSTGRESQL_CONTAINER psql -c "CREATE DATABASE discourse OWNER=\"discourse\" ENCODING='UTF8';"
 cat /root/discourse.`date +%Y-%m-%d`.dump | \
-  docker exec -i --user postgres `docker-compose ps -q postgresql` pg_restore -d discourse
+  docker exec -i --user postgres $POSTGRESQL_CONTAINER pg_restore -d discourse
 
 # update table guidebook.documents_locales in c2corg database
-cat ~/update_topic_ids.sql | docker exec -i --user postgres demov6_postgresql_1 psql -d c2corg
+cat ~/update_topic_ids.sql | docker exec -i --user postgres $POSTGRESQL_CONTAINER psql -d c2corg
 
 exit
 ...
