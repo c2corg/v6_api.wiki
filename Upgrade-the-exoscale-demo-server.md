@@ -1,7 +1,5 @@
 ## Upgrade API, UI and Images services
 
-### Upgrate the demo server
-
 ```bash
 # Login to demo server
 ssh root@demo0.exoscale.infra.camptocamp.org 
