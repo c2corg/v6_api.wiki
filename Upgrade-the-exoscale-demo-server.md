@@ -1,13 +1,5 @@
 ## Upgrade API, UI and Images services
 
-### Prepare the database backup (obsolete, get it from datamigration directly)
-```
-ssh c2corgv6-demo.gis.internal \
-  sudo -u postgres pg_dump -Fc c2corg_main | \
-ssh root@demo0.exoscale.infra.camptocamp.org \
-  "cat > /root/c2corg_main.`date +%Y-%m-%d`.dump"
-```
-
 ### Upgrate the demo server
 
 ```bash
