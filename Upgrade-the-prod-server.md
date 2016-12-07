@@ -1,5 +1,5 @@
 ```
-# Connect to the composition manager server
+# Connect to the composition management server
 ssh compose0.exoscale.infra.camptocamp.org
 
 # a bunch of envvars with the list of all the servers
