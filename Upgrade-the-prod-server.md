@@ -1,3 +1,4 @@
+```
 # Connect to the composition manager server
 ssh compose0.exoscale.infra.camptocamp.org
 
@@ -35,6 +36,7 @@ docker-compose logs -f
 
 # don't forget to save your changes
 git add . && git commit
+```
 
 BTW, please don't clone this repository elsewhere. It's full of
 credentials, and it's backuped on the c2c.org backup server.
