@@ -23,15 +23,18 @@ docker-compose stop && docker-compose rm -f
 # purge old docker images (as we  do not have too much disk space)
 docker images --no-trunc | grep '<none>' | awk '{ print $3 }' | xargs -r docker rmi
 
-# Restore new database 
+# Restore new database (not relevant anymore)
 #docker-compose up -d postgresql
 #docker-compose exec --user postgres postgresql dropdb c2corg
 #docker-compose exec --user postgres postgresql psql -c "CREATE DATABASE c2corg OWNER=\"www-data\" ENCODING='UTF8';"
 #cat /root/backups/c2corg.`date +%Y-%m-%d`.dump | \
 #  docker exec -i --user postgres `docker-compose ps -q postgresql` pg_restore -d c2corg
 
-# Update the document_locale_topicid table
-cat /root/update_topic_ids.sql | docker exec -i --user postgres demov6_postgresql_1 psql -d c2corg
+# Update the document_locale_topicid table (not relevant anymore)
+#cat /root/update_topic_ids.sql | docker exec -i --user postgres demov6_postgresql_1 psql -d c2corg
+
+# Upgrade the database model (if needed)
+docker-compose run --rm api .build/venv/bin/alembic upgrade head
 
 # Restart everything
 docker-compose up -d
