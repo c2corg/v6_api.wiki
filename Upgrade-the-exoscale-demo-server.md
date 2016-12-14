@@ -4,8 +4,8 @@
 # Login to demo server
 ssh root@demo0.exoscale.infra.camptocamp.org 
 
-# get the last migration backup
-scp datamigration.exoscale.infra.camptocamp.org:/root/backups/c2corg.`date +%Y-%m-%d`.dump ~/
+# get the last migration backup (not relevant anymore)
+# scp datamigration.exoscale.infra.camptocamp.org:/root/backups/c2corg.`date +%Y-%m-%d`.dump ~/
 
 cd /root/docker-stuff/composition/demov6/
 
@@ -23,12 +23,12 @@ docker-compose stop && docker-compose rm -f
 # purge old docker images (as we  do not have too much disk space)
 docker images --no-trunc | grep '<none>' | awk '{ print $3 }' | xargs -r docker rmi
 
-# Restore new database
-docker-compose up -d postgresql
-docker-compose exec --user postgres postgresql dropdb c2corg
-docker-compose exec --user postgres postgresql psql -c "CREATE DATABASE c2corg OWNER=\"www-data\" ENCODING='UTF8';"
-cat /root/backups/c2corg.`date +%Y-%m-%d`.dump | \
-  docker exec -i --user postgres `docker-compose ps -q postgresql` pg_restore -d c2corg
+# Restore new database 
+#docker-compose up -d postgresql
+#docker-compose exec --user postgres postgresql dropdb c2corg
+#docker-compose exec --user postgres postgresql psql -c "CREATE DATABASE c2corg OWNER=\"www-data\" ENCODING='UTF8';"
+#cat /root/backups/c2corg.`date +%Y-%m-%d`.dump | \
+#  docker exec -i --user postgres `docker-compose ps -q postgresql` pg_restore -d c2corg
 
 # Update the document_locale_topicid table
 cat /root/update_topic_ids.sql | docker exec -i --user postgres demov6_postgresql_1 psql -d c2corg
@@ -66,7 +66,7 @@ exit
 ...
 ```
 
-### Restore the new database
+### Restore the new database (not relevant anymore)
 ```
 ssh root@demo0.exoscale.infra.camptocamp.org 
 
