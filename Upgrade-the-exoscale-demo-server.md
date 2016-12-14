@@ -42,11 +42,11 @@ docker-compose up -d
 # Make sure everything is up and running:
 docker-compose ps
 
-# Reinitialize elasticsearch index
-curl -XDELETE 'http://localhost:9200/c2corg/'
-docker-compose exec api .build/venv/bin/initialize_c2corg_api_es production.ini
-docker-compose exec api .build/venv/bin/fill_es_index production.ini
-docker-compose restart syncer
+# Reinitialize elasticsearch index (not relevant anymore)
+#curl -XDELETE 'http://localhost:9200/c2corg/'
+#docker-compose exec api .build/venv/bin/initialize_c2corg_api_es production.ini
+#docker-compose exec api .build/venv/bin/fill_es_index production.ini
+#docker-compose restart syncer
 
 # "tail -f" on one of the containers listed by the previous command:
 docker logs -f demov6_ui_1
