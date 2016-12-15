@@ -10,6 +10,7 @@ ls /opt/c2corg-docker/composition/production/
 
 # choose one
 cd /opt/c2corg-docker/composition/production/api0/
+```
 
 Notice the hidden ./.env in this directory.
 https://docs.docker.com/compose/environment-variables/#/the-env-file
@@ -19,6 +20,10 @@ instance. Each per-server directory has it's own .env file.
 You can now edit the docker-compose.yml file. In this example, you'll want
 to change the image version to a more recent one which travis made
 available on dockerhub (https://hub.docker.com/r/c2corg/v6_api/tags/).
+
+```
+# check which image flavour is used, update file accordingly:
+grep image: docker-compose.yml
 
 # download the new image
 docker-compose pull
@@ -36,6 +41,22 @@ docker-compose logs -f
 
 # don't forget to save your changes
 git add . && git commit
+```
+
+If everything goes fine, do the same for other services.
+
+Here is a "upgrade all" script:
+```
+cd /opt/c2corg-docker/composition/production
+for instance in api0 api1 api2 ui0 ui1 images0 images1
+do
+  echo "Updating $instance"
+  cd $instance
+  docker-compose pull
+  docker-compose down
+  docker-compose up -d
+  cd ..
+done
 ```
 
 BTW, please don't clone this repository elsewhere. It's full of
