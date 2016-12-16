@@ -47,6 +47,8 @@ If everything goes fine, do the same for other services.
 
 Here is a "upgrade all" script:
 ```
+source /opt/c2corg-docker/server-list.env
+
 cd /opt/c2corg-docker/composition/production
 for instance in api0 api1 api2 ui0 ui1 images0 images1
 do
