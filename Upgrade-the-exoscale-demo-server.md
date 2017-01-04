@@ -1,5 +1,8 @@
 ## Upgrade API, UI and Images services
 
+Create new tags for in v6_api, v6_ui and v6_images repositories.
+We will need them to deploy the validated release on production.
+
 ```bash
 # Login to demo server
 ssh root@demo0.exoscale.infra.camptocamp.org 
@@ -55,6 +58,9 @@ docker logs -f demov6_ui_1
 docker exec -it demov6_syslog_1 bash # chroot into the syslog container
 ls -lR /var/log/2016-* # then grep, tail, etc
 ```
+
+Now you can send an email to coordination team and testers about the new release with list of changes.
+Example comparison url: https://github.com/c2corg/v6_ui/compare/v6.0.2...v6.0.3
 
 ## Upgrade **discourse**
 
