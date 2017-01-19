@@ -41,6 +41,9 @@ docker-compose logs -f
 
 # don't forget to save your changes
 git add . && git commit
+
+# Clean obsolete docker images using spotify/docker-gc
+docker -H $DOCKER_HOST run --rm -v /var/run/docker.sock:/var/run/docker.sock -v /etc:/etc:ro spotify/docker-gc
 ```
 
 If everything goes fine, do the same for other services.
@@ -57,6 +60,7 @@ do
   docker-compose pull
   docker-compose down
   docker-compose up -d
+  docker -H $DOCKER_HOST run --rm -v /var/run/docker.sock:/var/run/docker.sock -v /etc:/etc:ro spotify/docker-gc
   cd ..
 done
 ```
