@@ -25,6 +25,9 @@ available on dockerhub (https://hub.docker.com/r/c2corg/v6_api/tags/).
 # check which image flavour is used, update file accordingly:
 grep image: docker-compose.yml
 
+# Set container in mainternance mode (will not get new requests for Haproxy)
+docker-compose exec api touch maintenance_mode.txt
+
 # download the new image
 docker-compose pull
 
@@ -41,14 +44,18 @@ docker-compose logs -f
 
 # don't forget to save your changes
 git add . && git commit
+```
 
-# Clean obsolete docker images using spotify/docker-gc
+Now you can clean obsolete docker images using spotify/docker-gc
+
+**Do not use this on postgresql, redis or discourse servers, only for kleenex servers**
+```
 docker -H $DOCKER_HOST run --rm -v /var/run/docker.sock:/var/run/docker.sock -v /etc:/etc:ro spotify/docker-gc
 ```
 
 If everything goes fine, do the same for other services.
 
-Here is a "upgrade all" script:
+Here is an example of what you have to do to update all containers:
 ```
 source /opt/c2corg-docker/server-list.env
 
@@ -57,6 +64,7 @@ for instance in api0 api1 api2 ui0 ui1 images0 images1
 do
   echo "Updating $instance"
   cd $instance
+  docker-compose exec $instance touch maintenance_mode.txt
   docker-compose pull
   docker-compose down
   docker-compose up -d
@@ -64,19 +72,17 @@ do
   cd ..
 done
 ```
+Congrats, you've done a rolling upgrade of the service with zero downtime !
 
 BTW, please don't clone this repository elsewhere. It's full of
 credentials, and it's backuped on the c2c.org backup server.
 
-Now repeat the docker-compose dance for the api1 and api2 subdirectories.
-Congrats, you've done a rolling upgrade of the service with zero downtime !
-
 You can check haproxy's status here: http://www.camptocamp.org:8008/stats
-(assuming you have modified your /etc/hosts). You should notice one backend
-going offline if you refresh the page between docker-compose "down" and "up".
+You should notice one backend going offline if you refresh the page between
+docker-compose "down" and "up".
 
-Also, I setup 2 basic kibana dashboards (more to come) you'll probably want
-to keep track of the first few days:
+Also, I setup 2 basic kibana dashboards, you'll probably want to keep track
+of the first few days:
 
 https://c2corgv6.logs.camptocamp.net/kibana/#/dashboard/elasticsearch/Python%20stacktraces
 https://c2corgv6.logs.camptocamp.net/kibana/#/dashboard/elasticsearch/HTTP%2050x
