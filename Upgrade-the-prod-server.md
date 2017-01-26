@@ -33,7 +33,16 @@ docker-compose pull
 
 # shutdown the running container(s)
 docker-compose down
+```
 
+If the database model have been modified,
+you also have to run the alembic migration on api0 :
+```
+docker-compose run --rm api .build/venv/bin/alembic upgrade head
+```
+
+Now you can restart the container service container:
+```
 # re-create it with the new image version (you'll notice 2 monitoring
 # containers get stopped/started too)
 docker-compose up -d
@@ -55,7 +64,9 @@ docker -H $DOCKER_HOST run --rm -v /var/run/docker.sock:/var/run/docker.sock -v 
 
 If everything goes fine, do the same for other services.
 
-Here is an example of what you have to do to update all containers:
+Here is an example of what you have to do in case you want
+to update all containers to new version,
+without database migration:
 ```
 source /opt/c2corg-docker/server-list.env
 
