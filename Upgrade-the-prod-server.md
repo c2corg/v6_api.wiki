@@ -36,7 +36,9 @@ docker-compose down
 ```
 
 If the database model have been modified,
-you also have to run the alembic migration on api0 :
+you also have to run the alembic migration on api0.
+You may want to backup th database first:
+https://github.com/c2corg/v6_api/wiki/Backup-the-prod-database
 ```
 docker-compose run --rm api .build/venv/bin/alembic upgrade head
 ```
