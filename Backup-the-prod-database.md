@@ -1,0 +1,22 @@
+Here is the procedure to create a custom backup of one database:
+```
+ssh compose0.exoscale.infra.camptocamp.org
+source /opt/c2corg-docker/server-list.env
+
+# go to the postgresql-backup composition
+cd /opt/c2corg-docker/composition/production/postgresql-backup/
+
+# enter the postgresql container
+docker-compose exec postgresql bash
+
+# pause the replication, create the dump and resume the replication
+psql -U postgres -A0tc 'SELECT pg_xlog_replay_pause()'
+pg_dump -U postgres -Fc --create c2corg > /var/backups/pgsql/c2corg_custom_backup.dump
+psql -U postgres -A0tc 'SELECT pg_xlog_replay_resume()'
+```
+
+Note that you can also use the nightly backup script to backup all database in one pass,
+but this will overwrite the last night backup.
+```
+/usr/local/bin/pgsql-backup.sh 
+```
