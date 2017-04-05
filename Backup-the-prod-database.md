@@ -34,9 +34,12 @@ docker-compose exec postgresql ls -la /var/backups/pgsql
 
 Make a local copy:
 ```
-ssh compose0.exoscale.infra.camptocamp.org "
+BACKUP=pgsql_wednesday.tar
+
+ssh compose0.exoscale.infra.camptocamp.org '
 cd /opt/c2corg-docker && source server-list.env && \
-cd /opt/c2corg-docker/composition/production/postgresql-backup && source .env && \
-docker-compose exec postgresql cat /var/backups/pgsql/pgsql_wednesday.tar
-" > ~/data/c2corgv6/backups/pgsql_wednesday.tar
+cd /opt/c2corg-docker/composition/production/postgresql-backup && source .env
+export POSTGRESQL_CONTAINER=`docker-compose ps -q postgresql`
+docker -H $DOCKER_HOST exec $POSTGRESQL_CONTAINER cat /var/backups/pgsql/$BACKUP
+' > ~/data/c2corgv6/backups/$BACKUP
 ```
