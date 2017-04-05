@@ -1,4 +1,4 @@
-Here is the procedure to create a custom backup of one database:
+## Create a custom backup of some database
 ```
 ssh compose0.exoscale.infra.camptocamp.org
 source /opt/c2corg-docker/server-list.env
@@ -19,4 +19,24 @@ Note that you can also use the nightly backup script to backup all database in o
 but this will overwrite the last night backup.
 ```
 /usr/local/bin/pgsql-backup.sh 
+```
+
+## Get local copy of some backup file
+
+List existing backups:
+```
+ssh compose0.exoscale.infra.camptocamp.org "
+cd /opt/c2corg-docker && source server-list.env && \
+cd /opt/c2corg-docker/composition/production/postgresql-backup && source .env && \
+docker-compose exec postgresql ls -la /var/backups/pgsql
+"
+```
+
+Make a local copy:
+```
+ssh compose0.exoscale.infra.camptocamp.org "
+cd /opt/c2corg-docker && source server-list.env && \
+cd /opt/c2corg-docker/composition/production/postgresql-backup && source .env && \
+docker-compose exec postgresql cat /var/backups/pgsql/pgsql_wednesday.tar
+" > ~/data/c2corgv6/backups/pgsql_wednesday.tar
 ```
