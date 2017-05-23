@@ -43,3 +43,18 @@ export POSTGRESQL_CONTAINER=`docker-compose ps -q postgresql`
 docker -H $DOCKER_HOST exec $POSTGRESQL_CONTAINER cat /var/backups/pgsql/$BACKUP
 ' > ~/data/c2corgv6/backups/$BACKUP
 ```
+
+## Restart the replication
+```
+ssh compose0.exoscale.infra.camptocamp.org
+source /opt/c2corg-docker/server-list.env
+cd /opt/c2corg-docker/composition/production/postgresql-backup/
+
+# Replication is configured in docker-compose-initreplication.yml
+# docker volume rm c2corg_pgsql_replica
+
+docker-compose -f docker-compose-initreplication.yml create && \
+docker-compose -f docker-compose-initreplication.yml up && \
+docker-compose up -d
+```
+This does not remove backup files (hosted out of docker) but only reset postgresql's streaming-replication.
