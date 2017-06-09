@@ -23,8 +23,12 @@ docker pull c2corg/v6_images:latest
 # Stop everything:
 docker-compose stop && docker-compose rm -f
 
-# purge old docker images (as we  do not have too much disk space)
+# purge old docker images (as we do not have too much disk space)
 docker images --no-trunc | grep '<none>' | awk '{ print $3 }' | xargs -r docker rmi
+
+# this command do not remove tagged images (v6_api and v6_ui) so you have to remove them manually.
+docker images
+docker rmi <image_hash>
 
 # Restore new database (not relevant anymore)
 #docker-compose up -d postgresql
