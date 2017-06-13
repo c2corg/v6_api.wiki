@@ -135,3 +135,15 @@ exit
 ```
 
 Note that topoguide public url should be added as an allowed host in Admin/Settings/Customize/Embedding.
+
+## Stopping/restarting the Redis cache
+
+```
+ssh root@demo0.exoscale.infra.camptocamp.org 
+cd /root/docker-stuff/composition/demov6/
+docker-compose ps
+docker-compose stop redis
+docker-compose ps
+docker-compose start redis
+docker-compose ps
+```
