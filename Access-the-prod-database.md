@@ -26,7 +26,6 @@ To get results in a file:
 ```
 ssh compose0.exoscale.infra.camptocamp.org
 cd /opt/c2corg-docker/composition/production/postgresql-backup/
-docker-compose exec --user postgres postgresql psql -tA -d c2corg -c "select count(*) from guidebook.routes" > /tmp/routes-count.txt
-
+docker-compose exec --user postgres postgresql psql -tA -d c2corg -P pager=off -c "select count(*) from guidebook.routes" > /tmp/routes-count.txt
 cat /tmp/routes-count.txt
 ```
