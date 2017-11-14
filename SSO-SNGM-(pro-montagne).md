@@ -19,14 +19,12 @@ The C2C API server checks the SSO key.
 If the SSO key is recognized, it will search for the user by `external domain` and `external_id`.
 If not found, it will search for it by `email`.
 If not found, it will create it, returning an error for already used `username` or `forum_username`.
-If everything go fine, the C2C server returns an authentication url with a token valid for only this user and for the next 10 minutes.
+If everything go fine, the C2C server returns an authentication url with a token valid for only this user and for the next 10 minutes example: www.camptocamp.org/sso_login?no_redirect&token=...
 
-The external service server insert, in response to the browser, a hidden iframe to that url.
+The external service server may insert, in response to the browser, a hidden iframe to that url.
 
-So the browser will send a GET request to `/sso_login`.
+So the browser will send a POST request to api.camptocamp.org/sso_login with previous token. 
 
-The C2C api server will check the token and authenticate the user, returning a redirection the forum.
-
-The browser send a request to the forum.
+The C2C api server will check the token and authenticate the user, returning the same JWT token as for standard authentication with username and password, and the browser store it in localStorage for the domain camptocamp.org. Note that the browser also send a request to the forum.
 
 The browser is now authenticated everywhere.
