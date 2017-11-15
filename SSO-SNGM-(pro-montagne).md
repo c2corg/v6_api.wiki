@@ -59,9 +59,8 @@ $(function() {
           "lang": "fr"
       }),
       success: function (data) {
-        //$('#c2corg_sso').attr('src', data.url + '&debug');
         $('<iframe>', {
-          src: data.url + '&debug',
+          src: data.url + '&debug',  // load non compressed js files
           id: 'topoguide_auth_frame',
           style: 'display: none',
           sandbox: 'allow-same-origin allow-scripts'
