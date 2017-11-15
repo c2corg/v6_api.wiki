@@ -33,3 +33,44 @@ The external service server may insert, in response to the browser, a hidden ifr
 The C2C api server will check the token and authenticate the user, returning the same JWT token as for standard authentication with username and password, and the browser store it in localStorage for the domain camptocamp.org. Note that the browser also send a request to the forum.
 
 The browser is now authenticated everywhere.
+
+## Testing SSO in a browser :
+```
+<html>
+<head></head>
+<body>
+<script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+<script>
+$(function() {
+
+  $.ajax({
+      url: 'http://localhost:6543/sso_sync',
+      type: 'POST',
+      dataType: 'json',
+      contentType: "application/json; charset=utf-8",
+      async: false,
+      data: JSON.stringify({
+          "sso_key": "test",
+          "external_id": "999",
+          "email": "newuser@external.domain.net",
+          "username": "testsngm",
+          "name": "testsngm",
+          "forum_username": "testsngm",
+          "lang": "fr"
+      }),
+      success: function (data) {
+        //$('#c2corg_sso').attr('src', data.url + '&debug');
+        $('<iframe>', {
+          src: data.url + '&debug',
+          id: 'topoguide_auth_frame',
+          style: 'display: none',
+          sandbox: 'allow-same-origin allow-scripts'
+        }).appendTo('body');
+      }
+  });
+
+});
+</script>
+</body>
+</html>
+```
