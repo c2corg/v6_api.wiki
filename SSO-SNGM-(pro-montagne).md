@@ -15,6 +15,13 @@ The *example.com* server send a POST request to `/sso_sync` with following data:
 - forum_username: NewUser (defaults to username)
 - lang: fr  (mandatory only for not existing users)
 
+Example:
+```
+curl -H "Content-Type: application/json" \
+-d '{ "sso_key": "mykey", "external_id": "999", "email": "newuser@external.domain.net", "username": "testsngm", "name": "testsngm", "forum_username": "testsngm", "lang": "fr" }' \
+"https://api.demov6.camptocamp.org/sso_sync"
+```
+
 The C2C API server checks the SSO key.
 If the SSO key is recognized, it will search for the user by `external domain` and `external_id`.
 If not found, it will search for it by `email`.
