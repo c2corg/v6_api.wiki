@@ -44,13 +44,13 @@ The browser is now authenticated everywhere.
 $(function() {
 
   $.ajax({
-      url: 'http://localhost:6543/sso_sync',
+      url: 'https://api.demov6.camptocamp.org/sso_sync',
       type: 'POST',
       dataType: 'json',
       contentType: "application/json; charset=utf-8",
       async: false,
       data: JSON.stringify({
-          "sso_key": "test",
+          "sso_key": "xxxxxxxxxxxx",
           "external_id": "999",
           "email": "newuser@external.domain.net",
           "username": "testsngm",
@@ -60,7 +60,7 @@ $(function() {
       }),
       success: function (data) {
         $('<iframe>', {
-          src: data.url + '&debug',  // load non compressed js files
+          src: data.url,  // + '&debug' to load non compressed js files 
           id: 'topoguide_auth_frame',
           style: 'display: none',
           sandbox: 'allow-same-origin allow-scripts'
