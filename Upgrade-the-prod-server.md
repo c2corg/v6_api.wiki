@@ -32,7 +32,8 @@ docker-compose exec api touch maintenance_mode.txt
 docker-compose pull
 
 # shutdown the running container(s)
-docker-compose down
+# docker-compose down
+docker-compose stop && docker-compose rm -f
 ```
 
 If the database model have been modified,
