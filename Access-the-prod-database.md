@@ -40,11 +40,11 @@ cd /opt/c2corg-docker/composition/production/postgresql-main/
 ```
 Run the UPDATE SQL query, adapting the document id and version ids:
 ``` 
-# For https://www.camptocamp.org/routes/version/<document id>/fr/<version id>
+# For https://www.camptocamp.org/routes/version/<document id>/<lang>/<version id>
 
-docker-compose exec --user postgres postgresql psql -d c2corg -c "update guidebook.documents_locales_archives set description = '_This content has been removed because it was not consistent with Camptocamp''s terms of use._' where id in (select distinct document_locales_archive_id from guidebook.documents_versions where document_id = <document id> and id in (<version id1, version id2, etc.>))"
+docker-compose exec --user postgres postgresql psql -d c2corg -c "update guidebook.documents_locales_archives set description = '_This content has been removed because it was not consistent with Camptocamp''s terms of use._' where id in (select distinct document_locales_archive_id from guidebook.documents_versions where document_id = <document id> and lang = '<lang>' and id in (<version id1, version id2, etc.>))"
 ```
 Check the changes:
 ```
-docker-compose exec --user postgres postgresql psql -d c2corg -c "select document_id, description from guidebook.documents_locales_archives where id in (select distinct document_locales_archive_id from guidebook.documents_versions where document_id = <document id> and id in (<version id1, version id2, etc.>))"
+docker-compose exec --user postgres postgresql psql -d c2corg -c "select document_id, description from guidebook.documents_locales_archives where id in (select distinct document_locales_archive_id from guidebook.documents_versions where document_id = <document id> and lang = '<lang>' and id in (<version id1, version id2, etc.>))"
 ```
