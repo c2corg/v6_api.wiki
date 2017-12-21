@@ -29,3 +29,22 @@ cd /opt/c2corg-docker/composition/production/postgresql-backup/
 docker-compose exec --user postgres postgresql psql -tA -d c2corg -P pager=off -c "select count(*) from guidebook.routes" > /tmp/routes-count.txt
 cat /tmp/routes-count.txt
 ```
+
+## Remove archived contents that violate terms of use
+
+Connect to the prod database (the main one, not the read-only replica!):
+```
+ssh compose0.exoscale.infra.camptocamp.org
+source /opt/c2corg-docker/server-list.env
+cd /opt/c2corg-docker/composition/production/postgresql-main/
+```
+Run the UPDATE SQL query, adapting the document id and version ids:
+``` 
+# For https://www.camptocamp.org/routes/version/<document id>/fr/<version id>
+
+docker-compose exec --user postgres postgresql psql -d c2corg -c "update guidebook.documents_locales_archives set description = '_This content has been removed because it was not consistent with Camptocamp''s terms of use._' where id in (select distinct document_locales_archive_id from guidebook.documents_versions where document_id = <document id> and id in (<version id1, version id2, etc.>))"
+```
+Check the changes:
+```
+docker-compose exec --user postgres postgresql psql -d c2corg -c "select document_id, description from guidebook.documents_locales_archives where id in (select distinct document_locales_archive_id from guidebook.documents_versions where document_id = <document id> and id in (<version id1, version id2, etc.>))"
+```
