@@ -14,3 +14,17 @@ A user may forget their password. In order to regain access to the application, 
 request a password change. The legitimacy of the request is checked by sending them an
 email containing a validation link. Once the validation link is clicked, the password
 may be chosen freely.
+
+# Change a user's email
+
+We currently have problems with `@free.fr` adresses. To change the email used for an account:
+
+* [Connect to the prod database](https://github.com/c2corg/v6_api/wiki/Access-the-prod-database#making-manual-changes-in-the-prod-database)
+* Retrieve the user id associated to the current email: `select * from users.user where email = 'john.doe@camptocamp.org';` => `id=1234`
+* Update the values in the DB:
+    ```
+    update users.user
+    set email = 'new.email@camptocamp.org', validation_nonce = null, validation_nonce_expire = null
+    where id = 1234;
+    ```
+  We reinitialize the `validation_nonce` and `validation_expire` fields that aren't useful anymore (they are filled when one's trying to reinit it's password or after the account creation and are there to validate the modifications).
