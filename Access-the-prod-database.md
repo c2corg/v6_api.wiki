@@ -55,7 +55,7 @@ For both spammers and anonymized users.
 
 ```
 cd /opt/c2corg-docker/composition/production/api0/
-docker-compose run --rm api .build/venv/bin/python c2corg_api/scripts/admin/merge_users.py <source id> <target id>
+docker-compose run --rm api .build/venv/bin/python c2corg_api/scripts/users/merge.py <source id> <target id>
 ```
 
 where `source_id` is the account to merge and `target_id` the account to keep.
