@@ -16,7 +16,7 @@ cd /root/docker-stuff/composition/demov6/
 grep image: docker-compose.yml
 
 # Pull down images updates
-docker pull c2corg/v6_api:latest # or whatever is listed on https://hub.docker.com/r/c2corg/v6_api/tags/
+docker pull c2corg/v6_api:latest # or whatever image is listed on https://hub.docker.com/r/c2corg/v6_api/tags/
 docker pull c2corg/v6_ui:latest
 docker pull c2corg/v6_images:latest
 
