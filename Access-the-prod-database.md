@@ -48,3 +48,15 @@ Check the changes:
 ```
 docker-compose exec --user postgres postgresql psql -d c2corg -c "select document_id, description from guidebook.documents_locales_archives where id in (select distinct document_locales_archive_id from guidebook.documents_versions where document_id = <document id> and lang = '<lang>' and id in (<version id1, version id2, etc.>))"
 ```
+
+## Merging user accounts
+
+For both spammers and anonymized users.
+
+```
+docker-compose run --rm api .build/venv/bin/python c2corg_api/scripts/admin/merge_users.py <source id> <target id>
+```
+
+where `source_id` is the account to merge and `target_id` the account to keep.
+
+The "compte fermé" account id is 811780.
