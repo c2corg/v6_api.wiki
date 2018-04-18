@@ -90,7 +90,7 @@ docker-compose exec --user postgres postgresql pgsql2shp -f /tmp/c2c_outings.shp
 export POSTGRESQL_CONTAINER=`docker-compose ps -q postgresql`
 export SHAPEFILE=c2c_outings.shp
 
-docker -H $DOCKER_HOST exec $POSTGRESQL_CONTAINER cat /tmp/$SHAPEFILE > /tmp/$SHAPEFILE
+docker -H $DOCKER_HOST exec -t $POSTGRESQL_CONTAINER cat /tmp/$SHAPEFILE > /tmp/$SHAPEFILE
 
 # set SHAPEFILE for each file (and extension) needed and run the previous command again.
 ```
