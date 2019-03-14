@@ -1,6 +1,6 @@
 ```
 # Connect to the composition management server
-ssh compose0.exoscale.infra.camptocamp.org
+ssh <user_id>@compose0.exoscale.infra.camptocamp.org
 
 # a bunch of envvars with the list of all the servers
 source /opt/c2corg-docker/server-list.env
