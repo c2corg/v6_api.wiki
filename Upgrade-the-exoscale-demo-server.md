@@ -1,3 +1,24 @@
+## Upgrade API
+
+If you do not need a database model update, here it is : 
+
+```bash
+# Login to demo server
+ssh root@demo0.exoscale.infra.camptocamp.org 
+cd /root/docker-stuff/composition/demov6/
+
+# Pull down images updates
+docker pull c2corg/v6_api:latest # or whatever image is listed on https://hub.docker.com/r/c2corg/v6_api/tags/
+
+# Stop & start everything:
+docker-compose stop && docker-compose rm -f
+docker-compose up -d
+
+# Make sure everything is up and running:
+docker-compose ps
+```
+
+
 ## Upgrade API, UI and Images services
 
 Create new tags for in v6_api, v6_ui and v6_images repositories.
