@@ -1,3 +1,57 @@
+## Most common use case how-to
+
+If you simply need to update API version, without any data model update. First of all, open http://www.camptocamp.org:8008/stats to follow that everything goes well. Then :
+
+```
+# Connect to the composition management server
+ssh <user_id>@compose0.exoscale.infra.camptocamp.org
+
+# IMPORTANT : set-up env variables
+source /opt/c2corg-docker/server-list.env
+
+# Got to first API instance
+cd /opt/c2corg-docker/composition/production/api0/
+
+# check which image flavour is used, and update it :
+grep image: docker-compose.yml
+vi docker-compose.yml
+
+# Set container in mainternance mode (will not get new requests for Haproxy)
+docker-compose exec api touch maintenance_mode.txt
+
+# download the new image
+docker-compose pull
+
+# shutdown the running container, and restart it
+docker-compose stop && docker-compose rm -f
+docker-compose up -d
+
+# make sure everything is working properly
+docker-compose ps
+
+# Perfect ! Let's do the same for api1
+
+cd ../api1
+docker-compose exec api touch maintenance_mode.txt
+docker-compose pull
+docker-compose stop && docker-compose rm -f
+docker-compose up -d
+docker-compose ps
+
+# and for api2
+
+cd ../api2
+docker-compose exec api touch maintenance_mode.txt
+docker-compose pull
+docker-compose stop && docker-compose rm -f
+docker-compose up -d
+docker-compose ps
+```
+
+A last eye on http://www.camptocamp.org:8008/stats, and time to have a beer :beer:
+
+## Full how-to
+
 ```
 # Connect to the composition management server
 ssh <user_id>@compose0.exoscale.infra.camptocamp.org
