@@ -4,7 +4,7 @@
   * [Backup the prod DB](https://github.com/c2corg/v6_api/wiki/Backup-the-prod-database)
 * 🛠️ Dev tips
   * [Add dependancy](https://github.com/c2corg/v6_api/wiki/Add-a-python-dependency)
-  * [🐧 Development on Linux](https://github.com/c2corg/v6_api/wiki/Development-environment-on-Linux)
+  * [🐧 Dev on Linux](https://github.com/c2corg/v6_api/wiki/Development-environment-on-Linux)
 * 🚀 Deployment
   * [Deploy demo](https://github.com/c2corg/v6_api/wiki/Upgrade-the-demo-server)
   * [Deploy production](https://github.com/c2corg/v6_api/wiki/Upgrade-the-prod-server)
