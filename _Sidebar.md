@@ -9,8 +9,8 @@
   * [Deploy demo](https://github.com/c2corg/v6_api/wiki/Upgrade-the-demo-server)
   * [Deploy production](https://github.com/c2corg/v6_api/wiki/Upgrade-the-prod-server)
 * 👨‍🎓 Useful informations
-  * [Authentication concepts](https://github.com/c2corg/v6_api/wiki/Authentication-Concept)
-  * [Email based authentication](https://github.com/c2corg/v6_api/wiki/Email-based-authentication)
+  * [Authentication](https://github.com/c2corg/v6_api/wiki/Authentication-Concept)
+  * [Email Auth](https://github.com/c2corg/v6_api/wiki/Email-based-authentication)
   * [Caching strategy](https://github.com/c2corg/v6_api/wiki/Caching-strategy)
   * [💬 Discourse](https://github.com/c2corg/v6_api/wiki/Discourse)
   * [Handling of images](https://github.com/c2corg/v6_api/wiki/Handling-of-images)
