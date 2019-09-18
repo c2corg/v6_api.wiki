@@ -1,1 +1,1 @@
-⛰ [Production UI](https://www.camptocamp.org) • [Production API](https://api.camptocamp.org) ⛰ 
+⛰️ [Production UI](https://www.camptocamp.org) • [Production API](https://api.camptocamp.org) 🧗‍♀️
