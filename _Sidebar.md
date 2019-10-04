@@ -5,6 +5,7 @@
 * 🛠️ Dev tips
   * [🔗 Add dependancy](https://github.com/c2corg/v6_api/wiki/Add-a-python-dependency)
   * [🐧 Dev on Linux](https://github.com/c2corg/v6_api/wiki/Development-environment-on-Linux)
+  * [💾 Dev Database](https://github.com/c2corg/v6_api/wiki/Dev-database)
 * 🚀 Deployment
   * [👾 Deploy demo](https://github.com/c2corg/v6_api/wiki/Upgrade-the-demo-server)
   * [🎉 Deploy production](https://github.com/c2corg/v6_api/wiki/Upgrade-the-prod-server)
