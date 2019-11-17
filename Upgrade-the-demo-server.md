@@ -43,6 +43,7 @@ ls -lR /var/log/2016-* # then grep, tail, etc
 
 Create new tags for in v6_images repositories. We will need them to deploy the validated release on production.
 
+```bash
 # Login to demo server
 ssh root@demo0.exoscale.infra.camptocamp.org 
 
