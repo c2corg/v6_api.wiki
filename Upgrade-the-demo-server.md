@@ -28,6 +28,8 @@ docker-compose run --rm api .build/venv/bin/alembic upgrade head
 
 ## Read logs
 
+NOT TRUE : THERE IS NOTHING IN /VAR/LOG
+
 ```bash
 # "tail -f" on one of the containers listed by the previous command:
 docker logs -f demov6_ui_1
