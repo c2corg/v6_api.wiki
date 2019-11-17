@@ -18,13 +18,29 @@ docker-compose up -d
 docker-compose ps
 ```
 
+## Update the DB model
 
-## Upgrade API, UI and Images services
+If a modification has been made on DB model, then do this aftet `docker-compose up -d` : 
 
-Create new tags for in v6_api, v6_ui and v6_images repositories.
-We will need them to deploy the validated release on production.
+```bash 
+docker-compose run --rm api .build/venv/bin/alembic upgrade head
+```
+
+## Read logs
 
 ```bash
+# "tail -f" on one of the containers listed by the previous command:
+docker logs -f demov6_ui_1
+
+# to grep logs from the past, or view haproxy access logs:
+docker exec -it demov6_syslog_1 bash # chroot into the syslog container
+ls -lR /var/log/2016-* # then grep, tail, etc
+```
+
+## Upgrade Images service
+
+Create new tags for in v6_images repositories. We will need them to deploy the validated release on production.
+
 # Login to demo server
 ssh root@demo0.exoscale.infra.camptocamp.org 
 
@@ -37,9 +53,7 @@ cd /root/docker-stuff/composition/demov6/
 grep image: docker-compose.yml
 
 # Pull down images updates
-docker pull c2corg/v6_api:latest # or whatever image is listed on https://hub.docker.com/r/c2corg/v6_api/tags/
-docker pull c2corg/v6_ui:latest
-docker pull c2corg/v6_images:latest
+docker pull c2corg/v6_images:latest # or whatever image is listed on https://hub.docker.com/r/c2corg/v6_images/tags/
 
 # Stop everything:
 docker-compose stop && docker-compose rm -f
@@ -51,37 +65,11 @@ docker images --no-trunc | grep '<none>' | awk '{ print $3 }' | xargs -r docker 
 docker images
 docker rmi <image_hash>
 
-# Restore new database (not relevant anymore)
-#docker-compose up -d postgresql
-#docker-compose exec --user postgres postgresql dropdb c2corg
-#docker-compose exec --user postgres postgresql psql -c "CREATE DATABASE c2corg OWNER=\"www-data\" ENCODING='UTF8';"
-#cat /root/backups/c2corg.`date +%Y-%m-%d`.dump | \
-#  docker exec -i --user postgres `docker-compose ps -q postgresql` pg_restore -d c2corg
-
-# Update the document_locale_topicid table (not relevant anymore)
-#cat /root/update_topic_ids.sql | docker exec -i --user postgres demov6_postgresql_1 psql -d c2corg
-
-# Upgrade the database model (if needed)
-docker-compose run --rm api .build/venv/bin/alembic upgrade head
-
 # Restart everything
 docker-compose up -d
 
 # Make sure everything is up and running:
 docker-compose ps
-
-# Reinitialize elasticsearch index (not relevant anymore)
-#curl -XDELETE 'http://localhost:9200/c2corg/'
-#docker-compose exec api .build/venv/bin/initialize_c2corg_api_es production.ini
-#docker-compose exec api .build/venv/bin/fill_es_index production.ini
-#docker-compose restart syncer
-
-# "tail -f" on one of the containers listed by the previous command:
-docker logs -f demov6_ui_1
-
-# to grep logs from the past, or view haproxy access logs:
-docker exec -it demov6_syslog_1 bash # chroot into the syslog container
-ls -lR /var/log/2016-* # then grep, tail, etc
 ```
 
 Now you can send an email to coordination team and testers about the new release with list of changes.
