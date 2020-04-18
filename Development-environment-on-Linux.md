@@ -184,3 +184,7 @@ add the following line to your config `config/{user}`:
 
     export show_debugger_for_errors = true
 
+You can also manually access the developer toolbar at the address below:
+```
+http://localhost:6543/_debug_toolbar
+```
