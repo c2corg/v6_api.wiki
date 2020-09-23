@@ -20,9 +20,15 @@ cd /var/www/discourse/
 # Launch the script
 rake admin:create
 
-# And ... fail with this message : 
+# If you have this message, try later...
 # PG::ConnectionBad: FATAL:  remaining connection slots are reserved for non-replication superuser connections
-# 1 of 100 tries succeed. But after entering user's mail, script initiates a new
-# connection that fails with the same message. Regarding the failure ratio, I'll 
-# have to try 10,000 times... Have to find another solution....
+
+# You will be asked for Email
+#     => enter the email of existing account.
+# Now you will be asked: 
+# User with this email already exists! Do you want to reset the password for this email? (Y/n). 
+#     => Press n then enter.
+#
+# Now you will be asked: Do you want to grant Admin privileges to this account? (Y/n). 
+# Press enter to continue.
 ```
