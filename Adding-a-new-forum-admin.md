@@ -20,7 +20,9 @@ cd /var/www/discourse/
 # Launch the script
 rake admin:create
 
-# And ... fail with this message : PG::ConnectionBad: FATAL:  remaining connection slots are reserved for non-replication superuser connections
-# 1 of 100 tries succeed. But after entering user's mail, script initiates a new connection that fails with the same message. 
-# Regarding the failure ratio, I'll have to try 10,000 times... Have to find another solution....
+# And ... fail with this message : 
+# PG::ConnectionBad: FATAL:  remaining connection slots are reserved for non-replication superuser connections
+# 1 of 100 tries succeed. But after entering user's mail, script initiates a new
+# connection that fails with the same message. Regarding the failure ratio, I'll 
+# have to try 10,000 times... Have to find another solution....
 ```
