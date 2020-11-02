@@ -3,15 +3,17 @@
   * [🔗 Add dependancy](https://github.com/c2corg/v6_api/wiki/Add-a-python-dependency)
   * [🐧 Dev on Linux](https://github.com/c2corg/v6_api/wiki/Development-environment-on-Linux)
   * [💾 Dev Database](https://github.com/c2corg/v6_api/wiki/Dev-database)
-* :tada: Production
+* 🍪 Production Recipes
   * [🐞 Troubleshooting](https://github.com/c2corg/v6_api/wiki/Production-troubleshooting)
-  * [💾 Production databases](https://github.com/c2corg/v6_api/wiki/Production-database)
-  * [❓ Misc infos](https://github.com/c2corg/v6_api/wiki/Access-the-prod-database)
+  * [:warning: change an email in prod](https://github.com/c2corg/v6_api/wiki/Update-email-address-of-a-profile)
+  * [:godmode: New forum admin](https://github.com/c2corg/v6_api/wiki/Adding-a-new-forum-admin)
   * [⛑ Backup the prod DB](https://github.com/c2corg/v6_api/wiki/Backup-the-prod-database)
 * 🚀 Deployment
   * [👾 Deploy demo](https://github.com/c2corg/v6_api/wiki/Upgrade-the-demo-server)
   * [🎉 Deploy production](https://github.com/c2corg/v6_api/wiki/Upgrade-the-prod-server)
 * 👨‍🎓 Useful informations
+  * [❓ Misc infos](https://github.com/c2corg/v6_api/wiki/Access-the-prod-database)
+  * [💾 Production databases](https://github.com/c2corg/v6_api/wiki/Production-database)
   * [✅ Authentication](https://github.com/c2corg/v6_api/wiki/Authentication-Concept)
   * [📧 Email Auth](https://github.com/c2corg/v6_api/wiki/Email-based-authentication)
   * [🏎️ Caching strategy](https://github.com/c2corg/v6_api/wiki/Caching-strategy)
