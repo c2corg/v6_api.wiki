@@ -1,6 +1,6 @@
 * [🏠 Home](https://github.com/c2corg/v6_api/wiki)
 * 🛠️ Dev tips
-  * [🔗 Add dependancy](https://github.com/c2corg/v6_api/wiki/Add-a-python-dependency)
+  * [🔗 Modifying dependancy](https://github.com/c2corg/v6_api/wiki/Modifying-a-python-dependency)
   * [🐧 Dev on Linux](https://github.com/c2corg/v6_api/wiki/Development-environment-on-Linux)
   * [💾 Dev Database](https://github.com/c2corg/v6_api/wiki/Dev-database)
 * 🍪 Production Recipes
