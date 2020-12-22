@@ -13,7 +13,7 @@
   * [🎉 Deploy production](https://github.com/c2corg/v6_api/wiki/Upgrade-the-prod-server)
 * 👨‍🎓 Useful informations
   * [❓ Misc infos](https://github.com/c2corg/v6_api/wiki/Access-the-prod-database)
-  * [💾 Production databases](https://github.com/c2corg/v6_api/wiki/Production-database)
+  * [💾 Production databases](https://github.com/c2corg/v6_api/wiki/Production-databases)
   * [✅ Authentication](https://github.com/c2corg/v6_api/wiki/Authentication-Concept)
   * [📧 Email Auth](https://github.com/c2corg/v6_api/wiki/Email-based-authentication)
   * [🏎️ Caching strategy](https://github.com/c2corg/v6_api/wiki/Caching-strategy)
