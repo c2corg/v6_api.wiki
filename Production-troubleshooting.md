@@ -1,6 +1,6 @@
 ## Slow indexing
 
-Check ``last_update`` date in table ``guidebook.es_sync_status``.
+Check date ``last_update`` in table ``guidebook.es_sync_status``.
 
 ## Restart indexation
 
