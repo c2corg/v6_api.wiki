@@ -96,3 +96,15 @@ docker -H $DOCKER_HOST exec -t $POSTGRESQL_CONTAINER cat /tmp/$SHAPEFILE > /tmp/
 
 # set SHAPEFILE for each file (and extension) needed and run the previous command again.
 ```
+
+## Check opened connections
+
+```sql
+select pid, query_start, query  from pg_stat_activity where datname = 'c2corg';
+```
+
+To close a connection:
+
+```sql
+select pg_terminate_backend(pid) from pg_stat_activity where pid = 1234;
+```
