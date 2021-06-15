@@ -15,3 +15,7 @@ docker-compose logs -t syncer
 # restart syncer
 docker-compose restart syncer
 ```
+
+## Run a docker command
+
+Running `docker` seems to fail on production (`Cannot connect to daemon`). Specify the daemon host : `docker --host="0.0.0.0:2376"`
