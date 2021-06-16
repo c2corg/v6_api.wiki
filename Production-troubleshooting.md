@@ -18,4 +18,19 @@ docker-compose restart syncer
 
 ## Run a docker command
 
-Running `docker` seems to fail on production (`Cannot connect to daemon`). Specify the daemon host : `docker --host="0.0.0.0:2376"`
+api instances are not located on composition machine. On each api folder (api1, api2 and api3), a `.env` file sets `DOCKER_HOST` to the real docker machine. But `docker` command does not read this file. So to run a command, use this : 
+
+```bash
+source .env
+docker --host=$DOCKER_HOST ...
+```
+
+## `No space left on device` when pulling new image for releases
+
+We do not clean old images on docker hosts (yes, we should...). So, when you pull new images, if you see the message `no space left on device`, do some clean up: 
+
+```bash
+source .env
+docker --host=$DOCKER_HOST images | grep api
+docker --host=$DOCKER_HOST rmi <some_old_image_id>
+```
