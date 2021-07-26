@@ -34,3 +34,23 @@ source .env
 docker --host=$DOCKER_HOST images | grep api
 docker --host=$DOCKER_HOST rmi <some_old_image_id>
 ```
+
+## Certificate issues
+
+A cron script runs avery ??? months to renew SSL certificates. Sometimes it fails. The symptom are obvious on browsers, as users are prevented to access to our site. On your terminal:
+
+```
+# Get ips of our production servers, they are in the ANSWER SECTION
+dig camptocamp.org
+
+# check each of these ip with HTTPS
+curl https://....
+
+# if there is an issue, one (or both) curl request will fail.
+```
+
+To fix this, connect to production server, and execute: 
+
+```
+/opt/c2corg-docker/composition/production/workers/update-cert.sh
+```
