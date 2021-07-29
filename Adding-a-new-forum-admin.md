@@ -1,3 +1,9 @@
+## The easy way
+
+Ask to a forum admin
+
+## The hard way
+
 ```bash
 # Connect
 ssh <username>@compose0.exoscale.infra.camptocamp.org
