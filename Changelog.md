@@ -7,12 +7,46 @@
 
 ## [v6.9.0](https://github.com/c2corg/c2c_ui/releases/tag/v6.9.0)
 
+###  🏗 Chores
+
+- Bump ipdb from 0.13.8 to 0.13.9 [#1099](https://github.com/c2corg/v6_api/pull/1099)
+- Bump pytest-cov from 2.12.0 to 2.12.1 [#1098](https://github.com/c2corg/v6_api/pull/1098)
+- Bump ipdb from 0.13.7 to 0.13.8 [#1095](https://github.com/c2corg/v6_api/pull/1095)
+- Bump alembic from 1.6.4 to 1.6.5 [#1096](https://github.com/c2corg/v6_api/pull/1096)
+- Bump setuptools from 56.2.0 to 57.0.0 [#1089](https://github.com/c2corg/v6_api/pull/1089)
+- Bump pip from 21.1.1 to 21.1.2 [#1088](https://github.com/c2corg/v6_api/pull/1088)
+- Bump dogpile-cache from 1.1.2 to 1.1.3 [#1087](https://github.com/c2corg/v6_api/pull/1087)
+- Bump kombu from 5.0.2 to 5.1.0 [#1091](https://github.com/c2corg/v6_api/pull/1091)
+- Bump pyproj from 3.0.1 to 3.1.0 [#1092](https://github.com/c2corg/v6_api/pull/1092)
+- Bump alembic from 1.6.2 to 1.6.4 [#1093](https://github.com/c2corg/v6_api/pull/1093)
+- Bump pytest-cov from 2.11.1 to 2.12.0 [#1086](https://github.com/c2corg/v6_api/pull/1086)
+- Bump flake8 from 3.9.1 to 3.9.2 [#1081](https://github.com/c2corg/v6_api/pull/1081)
+- Bump setuptools from 56.1.0 to 56.2.0 [#1082](https://github.com/c2corg/v6_api/pull/1082)
+- Bump alembic from 1.5.8 to 1.6.2 [#1080](https://github.com/c2corg/v6_api/pull/1080)
+- Bump python-slugify from 5.0.0 to 5.0.2 [#1078](https://github.com/c2corg/v6_api/pull/1078)
+- Bump setuptools from 56.0.0 to 56.1.0 [#1076](https://github.com/c2corg/v6_api/pull/1076)
+- Bump pytest from 6.2.3 to 6.2.4 [#1077](https://github.com/c2corg/v6_api/pull/1077)
+- Bump python-slugify from 4.0.1 to 5.0.0 [#1072](https://github.com/c2corg/v6_api/pull/1072)
+- Bump pip from 21.1 to 21.1.1 [#1071](https://github.com/c2corg/v6_api/pull/1071)
+
 ## [v6.8.0](https://github.com/c2corg/c2c_ui/releases/tag/v6.8.0)
 
 ### 🐞 Fixed bugs
 
 - Duplicated routes and outings in the lists on a waypoint page [#589](https://github.com/c2corg/v6_api/issues/589)
 - Do not use referer to identify destination url on topic creation on discourse [#736](https://github.com/c2corg/v6_api/issues/736)
+
+###  🏗 Chores
+
+- Bump zope-sqlalchemy from 1.3 to 1.4 [#1060](https://github.com/c2corg/v6_api/pull/1060)
+- Bump pip from 21.0.1 to 21.1 [#1058](https://github.com/c2corg/v6_api/pull/1058)
+- Bump alembic from 0.8.8 to 1.5.8 [#1013](https://github.com/c2corg/v6_api/pull/1013)
+- Update sqlalchemy [#1053](https://github.com/c2corg/v6_api/pull/1053)
+- Update markdown [#1052](https://github.com/c2corg/v6_api/pull/1052)
+- Update pymarkdown extensions [#1051](https://github.com/c2corg/v6_api/pull/1051)
+- Update requirements.txt for pyramid-tm [#1042](https://github.com/c2corg/v6_api/pull/1042)
+- Bump flake8 from 3.9.0 to 3.9.1 [#1037](https://github.com/c2corg/v6_api/pull/1037)
+- Create Dependabot config file [#949](https://github.com/c2corg/v6_api/pull/949)
 
 ### Other
 
