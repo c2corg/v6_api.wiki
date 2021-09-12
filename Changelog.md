@@ -1,6 +1,33 @@
 
 # Changelog
 
+## [v6.10.0](https://github.com/c2corg/v6_api/releases/tag/v6.10.0)
+
+###  🏗 Chores
+
+- Bump pip from 21.2.2 to 21.2.4 [#1144](https://github.com/c2corg/v6_api/pull/1144)
+- Bump webtest from 2.0.35 to 3.0.0 [#1147](https://github.com/c2corg/v6_api/pull/1147)
+- Bump pytest from 6.2.4 to 6.2.5 [#1153](https://github.com/c2corg/v6_api/pull/1153)
+- Bump alembic from 1.6.5 to 1.7.1 [#1152](https://github.com/c2corg/v6_api/pull/1152)
+- Bump zope-sqlalchemy from 1.5 to 1.6 [#1156](https://github.com/c2corg/v6_api/pull/1156)
+- Bump bleach from 4.0.0 to 4.1.0 [#1149](https://github.com/c2corg/v6_api/pull/1149)
+- Bump dogpile-cache from 1.1.3 to 1.1.4 [#1154](https://github.com/c2corg/v6_api/pull/1154)
+- Bump pyproj from 3.1.0 to 3.2.0 [#1157](https://github.com/c2corg/v6_api/pull/1157)
+- Bump setuptools from 57.4.0 to 58.0.3 [#1163](https://github.com/c2corg/v6_api/pull/1163)
+- Bump pep8-naming from 0.12.0 to 0.12.1 [#1143](https://github.com/c2corg/v6_api/pull/1143)
+- Bump bleach from 3.3.1 to 4.0.0 [#1141](https://github.com/c2corg/v6_api/pull/1141)
+- Bump pip from 21.2.1 to 21.2.2 [#1139](https://github.com/c2corg/v6_api/pull/1139)
+- Bump requests from 2.25.1 to 2.26.0 [#1120](https://github.com/c2corg/v6_api/pull/1120)
+- Bump pip from 21.1.2 to 21.2.1 [#1135](https://github.com/c2corg/v6_api/pull/1135)
+- Bump python-json-logger from 2.0.1 to 2.0.2 [#1138](https://github.com/c2corg/v6_api/pull/1138)
+- Bump setuptools from 57.2.0 to 57.4.0 [#1128](https://github.com/c2corg/v6_api/pull/1128)
+- Bump setuptools from 57.1.0 to 57.2.0 [#1125](https://github.com/c2corg/v6_api/pull/1125)
+- Bump zope-sqlalchemy from 1.4 to 1.5 [#1122](https://github.com/c2corg/v6_api/pull/1122)
+- Bump bleach from 3.3.0 to 3.3.1 [#1124](https://github.com/c2corg/v6_api/pull/1124)
+- Bump setuptools from 57.0.0 to 57.1.0 [#1115](https://github.com/c2corg/v6_api/pull/1115)
+- Bump pep8-naming from 0.11.1 to 0.12.0 [#1118](https://github.com/c2corg/v6_api/pull/1118)
+- Bump psycopg2 from 2.8.6 to 2.9.1 [#1109](https://github.com/c2corg/v6_api/pull/1109)
+
 ## [v6.9.2](https://github.com/c2corg/v6_api/releases/tag/v6.9.2)
 
 ## [v6.9.1](https://github.com/c2corg/v6_api/releases/tag/v6.9.1)
