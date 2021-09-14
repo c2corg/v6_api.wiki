@@ -3,8 +3,17 @@
 
 ## [v6.10.0](https://github.com/c2corg/v6_api/releases/tag/v6.10.0)
 
+### ✨ New features and enhancements
+
+- Default sort for xreport: id DESC [#1131](https://github.com/c2corg/v6_api/issues/1131)
+
+### 🐞 Fixed bugs
+
+- Chinese (zh_CN) cannot be defined as preferred language [#1036](https://github.com/c2corg/v6_api/issues/1036)
+
 ###  🏗 Chores
 
+- Upgrade Markdown [#1045](https://github.com/c2corg/v6_api/issues/1045)
 - Bump pip from 21.2.2 to 21.2.4 [#1144](https://github.com/c2corg/v6_api/pull/1144)
 - Bump webtest from 2.0.35 to 3.0.0 [#1147](https://github.com/c2corg/v6_api/pull/1147)
 - Bump pytest from 6.2.4 to 6.2.5 [#1153](https://github.com/c2corg/v6_api/pull/1153)
@@ -27,6 +36,11 @@
 - Bump setuptools from 57.0.0 to 57.1.0 [#1115](https://github.com/c2corg/v6_api/pull/1115)
 - Bump pep8-naming from 0.11.1 to 0.12.0 [#1118](https://github.com/c2corg/v6_api/pull/1118)
 - Bump psycopg2 from 2.8.6 to 2.9.1 [#1109](https://github.com/c2corg/v6_api/pull/1109)
+
+### Other
+
+- Add Chinese lang [#856](https://github.com/c2corg/v6_api/issues/856)
+- Test are brokken [#1162](https://github.com/c2corg/v6_api/issues/1162)
 
 ## [v6.9.2](https://github.com/c2corg/v6_api/releases/tag/v6.9.2)
 
@@ -55,6 +69,10 @@
 - Bump pytest from 6.2.3 to 6.2.4 [#1077](https://github.com/c2corg/v6_api/pull/1077)
 - Bump python-slugify from 4.0.1 to 5.0.0 [#1072](https://github.com/c2corg/v6_api/pull/1072)
 - Bump pip from 21.1 to 21.1.1 [#1071](https://github.com/c2corg/v6_api/pull/1071)
+
+### Other
+
+- Link to user guidebook profiles in forum [#743](https://github.com/c2corg/v6_api/issues/743)
 
 ## [v6.8.0](https://github.com/c2corg/v6_api/releases/tag/v6.8.0)
 
