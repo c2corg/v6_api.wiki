@@ -1,6 +1,57 @@
 
 # Changelog
 
+## [v6.11.0](https://github.com/c2corg/v6_api/releases/tag/v6.11.0)
+
+### ✨ New features and enhancements
+
+- fundraiser_url field [#1164](https://github.com/c2corg/v6_api/issues/1164)
+
+###  🏗 Chores
+
+- Bump pip from 21.3.1 to 22.0.4 [#1273](https://github.com/c2corg/v6_api/pull/1273)
+- Bump python-slugify from 5.0.2 to 6.1.1 [#1269](https://github.com/c2corg/v6_api/pull/1269)
+- Bump shapely from 1.8.0 to 1.8.1.post1 [#1265](https://github.com/c2corg/v6_api/pull/1265)
+- Bump apscheduler from 3.8.1 to 3.9.1 [#1270](https://github.com/c2corg/v6_api/pull/1270)
+- Bump pymdown-extensions from 9.1 to 9.3 [#1285](https://github.com/c2corg/v6_api/pull/1285)
+- Bump alembic from 1.7.6 to 1.7.7 [#1280](https://github.com/c2corg/v6_api/pull/1280)
+- Bump redis from 4.1.3 to 4.2.0 [#1286](https://github.com/c2corg/v6_api/pull/1286)
+- Bump setuptools from 60.8.2 to 61.2.0 [#1289](https://github.com/c2corg/v6_api/pull/1289)
+- Bump kombu from 5.2.3 to 5.2.4 [#1276](https://github.com/c2corg/v6_api/pull/1276)
+- Bump pytest from 7.0.0 to 7.1.1 [#1284](https://github.com/c2corg/v6_api/pull/1284)
+- Bump setuptools from 60.8.1 to 60.8.2 [#1256](https://github.com/c2corg/v6_api/pull/1256)
+- Bump pytest from 6.2.5 to 7.0.0 [#1252](https://github.com/c2corg/v6_api/pull/1252)
+- Bump alembic from 1.7.5 to 1.7.6 [#1247](https://github.com/c2corg/v6_api/pull/1247)
+- Bump setuptools from 60.5.0 to 60.8.1 [#1253](https://github.com/c2corg/v6_api/pull/1253)
+- Bump redis from 4.1.1 to 4.1.3 [#1254](https://github.com/c2corg/v6_api/pull/1254)
+- Bump requests from 2.26.0 to 2.27.1 [#1235](https://github.com/c2corg/v6_api/pull/1235)
+- Bump kombu from 5.2.2 to 5.2.3 [#1231](https://github.com/c2corg/v6_api/pull/1231)
+- Bump psycopg2 from 2.9.2 to 2.9.3 [#1229](https://github.com/c2corg/v6_api/pull/1229)
+- Bump redis from 4.0.2 to 4.1.1 [#1240](https://github.com/c2corg/v6_api/pull/1240)
+- Bump setuptools from 59.4.0 to 60.5.0 [#1238](https://github.com/c2corg/v6_api/pull/1238)
+- Bump dogpile-cache from 1.1.4 to 1.1.5 [#1242](https://github.com/c2corg/v6_api/pull/1242)
+- Bump psycopg2 from 2.9.1 to 2.9.2 [#1200](https://github.com/c2corg/v6_api/pull/1200)
+- Bump redis from 3.5.3 to 4.0.2 [#1211](https://github.com/c2corg/v6_api/pull/1211)
+- Bump kombu from 5.1.0 to 5.2.2 [#1205](https://github.com/c2corg/v6_api/pull/1205)
+- Bump alembic from 1.7.4 to 1.7.5 [#1199](https://github.com/c2corg/v6_api/pull/1199)
+- Bump pymdown-extensions from 9.0 to 9.1 [#1203](https://github.com/c2corg/v6_api/pull/1203)
+- Bump setuptools from 58.3.0 to 59.4.0 [#1212](https://github.com/c2corg/v6_api/pull/1212)
+- Bump setuptools from 58.2.0 to 58.3.0 [#1190](https://github.com/c2corg/v6_api/pull/1190)
+- Bump apscheduler from 3.8.0 to 3.8.1 [#1189](https://github.com/c2corg/v6_api/pull/1189)
+- Bump shapely from 1.7.1 to 1.8.0 [#1188](https://github.com/c2corg/v6_api/pull/1188)
+- Bump pip from 21.3 to 21.3.1 [#1187](https://github.com/c2corg/v6_api/pull/1187)
+- Bump pip from 21.2.4 to 21.3 [#1182](https://github.com/c2corg/v6_api/pull/1182)
+- Bump flake8 from 3.9.2 to 4.0.1 [#1181](https://github.com/c2corg/v6_api/pull/1181)
+- Bump alembic from 1.7.3 to 1.7.4 [#1179](https://github.com/c2corg/v6_api/pull/1179)
+- Bump setuptools from 58.1.0 to 58.2.0 [#1177](https://github.com/c2corg/v6_api/pull/1177)
+- Bump pymdown-extensions from 8.2 to 9.0 [#1176](https://github.com/c2corg/v6_api/pull/1176)
+- Bump pytest-cov from 2.12.1 to 3.0.0 [#1178](https://github.com/c2corg/v6_api/pull/1178)
+- Bump apscheduler from 3.7.0 to 3.8.0 [#1174](https://github.com/c2corg/v6_api/pull/1174)
+- Bump setuptools from 58.0.4 to 58.1.0 [#1170](https://github.com/c2corg/v6_api/pull/1170)
+- Bump pyproj from 3.2.0 to 3.2.1 [#1168](https://github.com/c2corg/v6_api/pull/1168)
+- Bump alembic from 1.7.1 to 1.7.3 [#1167](https://github.com/c2corg/v6_api/pull/1167)
+- Bump setuptools from 58.0.3 to 58.0.4 [#1165](https://github.com/c2corg/v6_api/pull/1165)
+
 ## [v6.10.0](https://github.com/c2corg/v6_api/releases/tag/v6.10.0)
 
 ### ✨ New features and enhancements
