@@ -3,7 +3,7 @@
 * 🛠️ Dev tips
   * [🔗 Modifying dependancy](https://github.com/c2corg/v6_api/wiki/Modifying-a-python-dependency)
   * [🐧 Dev on Linux](https://github.com/c2corg/v6_api/wiki/Development-environment-on-Linux)
-  * [💾 Dev Database](https://github.com/c2corg/v6_api/wiki/Dev-database)
+  * [💾 Dev Database](https://github.com/c2corg/v6_api/wiki/Dev-databases)
 * 🍪 Production Recipes
   * [🐞 Troubleshooting](https://github.com/c2corg/v6_api/wiki/Production-troubleshooting)
   * [:warning: change an email in prod](https://github.com/c2corg/v6_api/wiki/Update-email-address-of-a-profile)
