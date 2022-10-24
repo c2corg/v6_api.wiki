@@ -108,8 +108,8 @@ Updating a waypoint:
 API documentation
 -----------------
 
-- [Simple search](./c2corg_api/views/search.py)
-- [Guidebook API](./c2corg_api/views/waypoint.py)
+- [Simple search](https://github.com/c2corg/v6_api/blob/master/c2corg_api/views/search.py)
+- [Guidebook API](https://github.com/c2corg/v6_api/blob/master/c2corg_api/views/waypoint.py)
 
 Forum integration (discourse)
 --------------------------
