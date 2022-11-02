@@ -1,11 +1,54 @@
-
 # Changelog
 
-## [v6.11.0](https://github.com/c2corg/v6_api/releases/tag/v6.11.0)
+## [v6.12.0](https://github.com/c2corg/v6_api/releases/tag/v6.12.0)
 
 ### ✨ New features and enhancements
 
 - fundraiser_url field [#1164](https://github.com/c2corg/v6_api/issues/1164)
+- Improve simple search accuracy [#557](https://github.com/c2corg/v6_api/issues/557)
+- Feature: Multi-words search [#755](https://github.com/c2corg/v6_api/issues/755)
+
+###  🏗 Chores
+
+- Bump psycopg2 from 2.9.4 to 2.9.5 [#1426](https://github.com/c2corg/v6_api/pull/1426)
+- Bump pytest from 7.1.3 to 7.2.0 [#1427](https://github.com/c2corg/v6_api/pull/1427)
+- Bump pymdown-extensions from 9.6 to 9.7 [#1424](https://github.com/c2corg/v6_api/pull/1424)
+- Bump docker/metadata-action from 4.1.0 to 4.1.1 [#1425](https://github.com/c2corg/v6_api/pull/1425)
+- Bump markdown from 3.3.4 to 3.4.1 [#1352](https://github.com/c2corg/v6_api/pull/1352)
+- Bump actions/cache from 3.0.10 to 3.0.11 [#1418](https://github.com/c2corg/v6_api/pull/1418)
+- Bump pip from 22.2.2 to 22.3 [#1417](https://github.com/c2corg/v6_api/pull/1417)
+- Bump pyproj from 3.2.1 to 3.4.0 [#1382](https://github.com/c2corg/v6_api/pull/1382)
+- Bump setuptools from 65.4.1 to 65.5.0 [#1412](https://github.com/c2corg/v6_api/pull/1412)
+- Bump shapely from 1.8.4 to 1.8.5.post1 [#1411](https://github.com/c2corg/v6_api/pull/1411)
+- Bump flake8 from 4.0.1 to 5.0.4 [#1362](https://github.com/c2corg/v6_api/pull/1362)
+- Bump docker/login-action from 1 to 2 [#1406](https://github.com/c2corg/v6_api/pull/1406)
+- Bump actions/checkout from 2.3.4 to 3.1.0 [#1407](https://github.com/c2corg/v6_api/pull/1407)
+- Bump docker/setup-buildx-action from 1 to 2 [#1409](https://github.com/c2corg/v6_api/pull/1409)
+- Bump redis from 4.2.2 to 4.3.4 [#1339](https://github.com/c2corg/v6_api/pull/1339)
+- Bump pymdown-extensions from 9.5 to 9.6 [#1392](https://github.com/c2corg/v6_api/pull/1392)
+- Bump bcrypt from 4.0.0 to 4.0.1 [#1398](https://github.com/c2corg/v6_api/pull/1398)
+- Bump setuptools from 65.3.0 to 65.4.1 [#1391](https://github.com/c2corg/v6_api/pull/1391)
+- Bump pytest-cov from 3.0.0 to 4.0.0 [#1389](https://github.com/c2corg/v6_api/pull/1389)
+- Bump psycopg2 from 2.9.3 to 2.9.4 [#1396](https://github.com/c2corg/v6_api/pull/1396)
+- Bump alembic from 1.7.7 to 1.8.1 [#1348](https://github.com/c2corg/v6_api/pull/1348)
+- Bump requests from 2.27.1 to 2.28.1 [#1342](https://github.com/c2corg/v6_api/pull/1342)
+- Bump dogpile-cache from 1.1.5 to 1.1.8 [#1346](https://github.com/c2corg/v6_api/pull/1346)
+- Bump shapely from 1.8.1.post1 to 1.8.4 [#1371](https://github.com/c2corg/v6_api/pull/1371)
+- Bump python-slugify from 6.1.1 to 6.1.2 [#1305](https://github.com/c2corg/v6_api/pull/1305)
+- Bump pymdown-extensions from 9.3 to 9.5 [#1328](https://github.com/c2corg/v6_api/pull/1328)
+- Bump bcrypt from 3.2.0 to 4.0.0 [#1374](https://github.com/c2corg/v6_api/pull/1374)
+- Bump pip from 22.0.4 to 22.2.2 [#1363](https://github.com/c2corg/v6_api/pull/1363)
+- Bump waitress from 2.1.1 to 2.1.2 [#1319](https://github.com/c2corg/v6_api/pull/1319)
+- Bump pytest from 7.1.1 to 7.1.3 [#1379](https://github.com/c2corg/v6_api/pull/1379)
+- Bump pep8-naming from 0.12.1 to 0.13.2 [#1373](https://github.com/c2corg/v6_api/pull/1373)
+- Bump python-json-logger from 2.0.2 to 2.0.4 [#1347](https://github.com/c2corg/v6_api/pull/1347)
+- Bump setuptools from 62.1.0 to 65.3.0 [#1375](https://github.com/c2corg/v6_api/pull/1375)
+- Bump redis from 4.2.1 to 4.2.2 [#1296](https://github.com/c2corg/v6_api/pull/1296)
+- Bump setuptools from 61.3.0 to 62.1.0 [#1300](https://github.com/c2corg/v6_api/pull/1300)
+- Bump redis from 4.2.0 to 4.2.1 [#1292](https://github.com/c2corg/v6_api/pull/1292)
+- Bump setuptools from 61.2.0 to 61.3.0 [#1295](https://github.com/c2corg/v6_api/pull/1295)
+
+## [v6.11.0](https://github.com/c2corg/v6_api/releases/tag/v6.11.0)
 
 ###  🏗 Chores
 
