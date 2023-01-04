@@ -1,5 +1,31 @@
 # Changelog
 
+## [v6.13.0](https://github.com/c2corg/v6_api/releases/tag/v6.13.0)
+
+###  🏗 Chores
+
+- Bump alembic from 1.9.0 to 1.9.1 [#1468](https://github.com/c2corg/v6_api/pull/1468)
+- Bump pep8-naming from 0.13.2 to 0.13.3 [#1467](https://github.com/c2corg/v6_api/pull/1467)
+- Bump apscheduler from 3.9.1 to 3.9.1.post1 [#1442](https://github.com/c2corg/v6_api/pull/1442)
+- Bump actions/cache from 3.0.11 to 3.2.1 [#1469](https://github.com/c2corg/v6_api/pull/1469)
+- Bump alembic from 1.8.1 to 1.9.0 [#1465](https://github.com/c2corg/v6_api/pull/1465)
+- Bump actions/checkout from 3.1.0 to 3.2.0 [#1466](https://github.com/c2corg/v6_api/pull/1466)
+- Bump ipdb from 0.13.9 to 0.13.11 [#1463](https://github.com/c2corg/v6_api/pull/1463)
+- Bump pyproj from 3.4.0 to 3.4.1 [#1464](https://github.com/c2corg/v6_api/pull/1464)
+- Bump shapely from 1.8.5.post1 to 2.0.0 [#1461](https://github.com/c2corg/v6_api/pull/1461)
+- Bump redis from 4.3.5 to 4.4.0 [#1459](https://github.com/c2corg/v6_api/pull/1459)
+- Bump redis from 4.3.4 to 4.3.5 [#1451](https://github.com/c2corg/v6_api/pull/1451)
+- Bump setuptools from 65.6.1 to 65.6.3 [#1456](https://github.com/c2corg/v6_api/pull/1456)
+- Bump flake8 from 5.0.4 to 6.0.0 [#1457](https://github.com/c2corg/v6_api/pull/1457)
+- Bump pymdown-extensions from 9.8 to 9.9 [#1454](https://github.com/c2corg/v6_api/pull/1454)
+- Bump setuptools from 65.6.0 to 65.6.1 [#1455](https://github.com/c2corg/v6_api/pull/1455)
+- Bump setuptools from 65.5.1 to 65.6.0 [#1449](https://github.com/c2corg/v6_api/pull/1449)
+- Bump python-slugify from 6.1.2 to 7.0.0 [#1450](https://github.com/c2corg/v6_api/pull/1450)
+- Bump geomet from 0.3.0 to 1.0.0 [#1440](https://github.com/c2corg/v6_api/pull/1440)
+- Bump pymdown-extensions from 9.7 to 9.8 [#1439](https://github.com/c2corg/v6_api/pull/1439)
+- Bump pip from 22.3 to 22.3.1 [#1436](https://github.com/c2corg/v6_api/pull/1436)
+- Bump setuptools from 65.5.0 to 65.5.1 [#1435](https://github.com/c2corg/v6_api/pull/1435)
+
 ## [v6.12.0](https://github.com/c2corg/v6_api/releases/tag/v6.12.0)
 
 ### ✨ New features and enhancements
