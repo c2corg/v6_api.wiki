@@ -1,5 +1,16 @@
 # Changelog
 
+## [v6.14.0](https://github.com/c2corg/v6_api/releases/tag/v6.14.0)
+
+### ✨ New features and enhancements
+
+- feat: add Slovenian [#1475](https://github.com/c2corg/v6_api/pull/1475)
+
+###  🏗 Chores
+
+- Bump pyramid-debugtoolbar from 4.9 to 4.10 [#1473](https://github.com/c2corg/v6_api/pull/1473)
+- Bump actions/cache from 3.2.1 to 3.2.2 [#1471](https://github.com/c2corg/v6_api/pull/1471)
+
 ## [v6.13.0](https://github.com/c2corg/v6_api/releases/tag/v6.13.0)
 
 ###  🏗 Chores
