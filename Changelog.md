@@ -1,5 +1,15 @@
 # Changelog
 
+## [v6.14.1](https://github.com/c2corg/v6_api/releases/tag/v6.14.1)
+
+###  🏗 Chores
+
+- Bump colander from 1.8.3 to 2.0 [#1472](https://github.com/c2corg/v6_api/pull/1472)
+- Bump actions/checkout from 3.2.0 to 3.3.0 [#1479](https://github.com/c2corg/v6_api/pull/1479)
+- Bump redis from 4.4.0 to 4.4.1 [#1478](https://github.com/c2corg/v6_api/pull/1478)
+- Bump actions/cache from 3.2.2 to 3.2.3 [#1480](https://github.com/c2corg/v6_api/pull/1480)
+- chore: gitattributes for lf [#1476](https://github.com/c2corg/v6_api/pull/1476)
+
 ## [v6.14.0](https://github.com/c2corg/v6_api/releases/tag/v6.14.0)
 
 ### ✨ New features and enhancements
