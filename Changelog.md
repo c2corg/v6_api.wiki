@@ -1,5 +1,7 @@
 # Changelog
 
+For recent releases, have a look to [releases page](https://github.com/c2corg/v6_api/releases).
+
 ## [v6.14.1](https://github.com/c2corg/v6_api/releases/tag/v6.14.1)
 
 ###  🏗 Chores
