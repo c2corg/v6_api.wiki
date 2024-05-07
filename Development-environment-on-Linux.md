@@ -37,20 +37,17 @@ If you want to specify a specific string as user, you can instead use:
 
     USER=something scripts/create_user_db.sh
 
-If a modification has been made on database model, it can be upgraded using:
-
-    .build/venv/bin/alembic upgrade head
-
 
 To set up ElasticSearch
 ----------------------
 
     .build/venv/bin/initialize_c2corg_api_es development.ini
 
-Run the migration script
-------------------------
+Upgrade the database model and data
+-----------------------------------
+Using the alembic migration tool
 
-See [/c2corg_api/scripts/migration/README.md](/c2corg_api/scripts/migration/README.md).
+See  [/c2corg/v6_api/blob/master/alembic_migration/README.md](/c2corg/v6_api/blob/master/alembic_migration/README.md).
 
 
 Run the application
@@ -86,7 +83,7 @@ Available actions may be listed using:
     make help
 
 Logs
------------------
+----
 
 Logs ouput are configured in .ini files (with handlers)
 
