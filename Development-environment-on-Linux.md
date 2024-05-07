@@ -37,6 +37,11 @@ If you want to specify a specific string as user, you can instead use:
 
     USER=something scripts/create_user_db.sh
 
+If a modification has been made on database model, it can be upgraded using:
+
+    .build/venv/bin/alembic upgrade head
+
+
 To set up ElasticSearch
 ----------------------
 
@@ -79,6 +84,11 @@ using the port that is set in `config/$USER`.
 Available actions may be listed using:
 
     make help
+
+Logs
+-----------------
+
+Logs ouput are configured in .ini files (with handlers)
 
 Requests examples
 -----------------
