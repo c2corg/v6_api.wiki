@@ -32,15 +32,15 @@ The infrastructure is at [production/elasticsearch0/docker-compose.yml](https://
 
 Example:
 
-[Elasticsearch migration from 2.6 to 5.6 by jphilou · Pull Request #1805 · c2corg/v6_api](https://github.com/c2corg/v6_api/pull/1805)
-[Elasticsearch migration from 7.17 to 8.14 by jphilou · Pull Request #1826 · c2corg/v6_api](https://github.com/c2corg/v6_api/pull/1826)
+* Elasticsearch migration from 2.6 to 5.6 by jphilou · [#1805 · c2corg/v6_api](https://github.com/c2corg/v6_api/pull/1805)
+* Elasticsearch migration from 7.17 to 8.14 by jphilou · [#1826 · c2corg/v6_api](https://github.com/c2corg/v6_api/pull/1826)
 
 For upgrade procedure, refer to:
 
   * [👾 Deploy demo](https://github.com/c2corg/v6_api/wiki/Upgrade-the-demo-server)
   * [🎉 Deploy production](https://github.com/c2corg/v6_api/wiki/Upgrade-the-prod-server)
 
-*As of March 2025, there is no section covering ES administration in the procedures. But the aproach to docker image version bump is the same, what differs is how to interact with ES rest APIs for migrations.*
+*As of March 2025, there is no section covering ES administration in the procedures. But the approach is similar to PostgreSQL at least to bump the docker image version. What differs is how to interact with ES rest APIs for migrations.*
 
 ### Older work on Elasticsearch for reference:
 
