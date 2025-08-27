@@ -17,6 +17,7 @@ Prefer using the read-only DB replica:
 
 ```
 ssh compose0.exoscale.infra.camptocamp.org
+source /opt/c2corg-docker/server-list.env
 cd /opt/c2corg-docker/composition/production/postgresql-backup/
 docker-compose exec --user postgres postgresql psql c2corg
 ```
@@ -107,4 +108,19 @@ To close a connection:
 
 ```sql
 select pg_terminate_backend(pid) from pg_stat_activity where pid = 1234;
+```
+
+## Find a topoguide profile when forum profile is already deleted
+
+Go to the log in Discource dashboard
+
+Search for "deleted users" to find the forum username
+
+Then
+
+```
+ssh compose0.exoscale.infra.camptocamp.org
+source /opt/c2corg-docker/server-list.env
+cd /opt/c2corg-docker/composition/production/postgresql-backup/
+docker-compose exec --user postgres postgresql psql -tA -d c2corg -P pager=off -c "SELECT * FROM users.user WHERE forum_username='<forum username>'"
 ```
