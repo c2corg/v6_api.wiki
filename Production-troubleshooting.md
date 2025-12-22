@@ -49,8 +49,12 @@ curl https://....
 # if there is an issue, one (or both) curl request will fail.
 ```
 
-To fix this, connect to production server, and execute: 
+To fix this, connect to production server,go to
+```
+cd /opt/c2corg-docker/composition/production/workers/
+````
+ and execute: 
 
 ```
-/opt/c2corg-docker/composition/production/workers/update-cert.sh
+update-cert.sh
 ```
