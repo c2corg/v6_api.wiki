@@ -51,7 +51,7 @@ source /opt/c2corg-docker/server-list.env
 cd /opt/c2corg-docker/composition/production/postgresql-backup/
 
 # Replication is configured in docker-compose-initreplication.yml
-# docker volume rm c2corg_pgsql_replica
+docker volume rm c2corg_pgsql_replica
 
 docker-compose -f docker-compose-initreplication.yml create && \
 docker-compose -f docker-compose-initreplication.yml up && \
