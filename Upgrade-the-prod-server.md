@@ -50,6 +50,8 @@ docker-compose ps
 
 A last eye on http://www.camptocamp.org:8008/stats, and time to have a beer :beer:
 
+Afterwards, please [clean old unused images](https://github.com/c2corg/v6_api/wiki/Production-troubleshooting) to avoid no space left on devices error
+
 ## Full how-to
 
 ```
