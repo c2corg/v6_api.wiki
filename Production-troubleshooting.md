@@ -49,7 +49,7 @@ curl https://....
 # if there is an issue, one (or both) curl request will fail.
 ```
 
-To fix this, connect to production server, go to
+To fix this, connect to production server **as root user**, go to
 ```
 cd /opt/c2corg-docker/composition/production/workers/
 ````
