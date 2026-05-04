@@ -58,7 +58,7 @@ For both spammers and anonymized users.
 ssh compose0.exoscale.infra.camptocamp.org
 source /opt/c2corg-docker/server-list.env
 cd /opt/c2corg-docker/composition/production/api0/
-docker-compose run --rm api .build/venv/bin/python c2corg_api/scripts/users/merge.py <source id> <target id>
+docker-compose run --rm api python c2corg_api/scripts/users/merge.py <source id> <target id>
 ```
 
 where `source_id` is the account to merge and `target_id` the account to keep.
