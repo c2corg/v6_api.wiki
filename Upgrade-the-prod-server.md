@@ -118,6 +118,8 @@ Now you can clean obsolete docker images using spotify/docker-gc
 
 **Do not use this on postgresql, redis or discourse servers, only for kleenex servers**
 ```
+#to use Docker commads, first source the .env of the directory of the server (ex: source api0/.env to start docker on api0 )
+source .env
 docker -H $DOCKER_HOST run --rm -v /var/run/docker.sock:/var/run/docker.sock -v /etc:/etc:ro spotify/docker-gc
 ```
 
