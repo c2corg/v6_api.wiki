@@ -15,16 +15,41 @@ All vendors except Garmin **silently drop** any activity whose GPS track couldn'
 
 ## Recovering missed activities
 
-**Strava only, for now.** Confirmed incident: Strava changed its activity-streams response format at some point before 2025-09; the old parsing code threw on every fetch, so between then and v2.5.2 (deployed 2026-09) **no Strava activity was synced at all**, silently. Strava keeps full history server-side, so it's recoverable:
+**Confirmed incident, Strava only:** Strava changed its activity-streams response format at some point before 2025-09; the old parsing code threw on every fetch, so between then and v2.5.2 (deployed 2026-09) **no Strava activity was synced at all**, silently. Strava keeps full history server-side, so it's recoverable.
+
+A backfill script exists per vendor (`scripts/backfill-*.ts`, driven by a shared `scripts/backfill-common.ts`):
 
 ```bash
 BACKFILL_DELAY_MS=1000 npm run backfill:strava
+npm run backfill:suunto
+npm run backfill:decathlon
+npm run backfill:coros
+BACKFILL_GARMIN_DAYS=90 npm run backfill:garmin
 ```
 
-Re-syncs, for every user with a linked Strava account, their most recent activities (Strava's default page size, 30 - matches `MAX_ACTIVITIES_PER_USER`, nothing further back is recoverable without adding pagination). Safe to re-run - deduped by vendor+activity id. `BACKFILL_DELAY_MS` (default 1000ms) paces requests between users to stay under Strava's rate limits.
+- **Strava / Suunto / Decathlon / Coros**: re-syncs, for every user with a linked account, their most recent activities (each vendor's default page size, 30 for Strava - matches `MAX_ACTIVITIES_PER_USER`, nothing further back is recoverable without adding pagination). Safe to re-run - deduped by vendor+activity id.
+- **Garmin**: different shape - no synchronous "list activities" pull exists, only `garminApi.backfillActivities()`, which asks Garmin to replay historical webhook notifications *asynchronously*. `backfill:garmin` chunks the requested window (`BACKFILL_GARMIN_DAYS`, default 30) into Garmin's ~90-day-per-request limit; nothing is recovered synchronously, the data arrives via the normal webhook afterwards.
+- **Suunto/Decathlon/Coros**: built as general recovery tools - unlike Strava, no specific bug was confirmed for them. Worth running as a precaution, not because of a known incident.
+- **Polar**: deliberately not built. Polar's AccessLink API only exposes data from the **90 days following a user's original account link**, and only *new* data at that - already-elapsed history isn't retrievable through any endpoint, including their "transactions" flow. For anyone linked more than 90 days ago, that window has already closed for good, so a backfill script's value here is narrow. Revisit only if it turns out to matter for a meaningful number of recently-linked users.
 
-**Other vendors**: Suunto/Decathlon/Coros have the same fetch-on-link shape, so an equivalent script is *possible*, but nobody has confirmed they actually hit a similar bug - check before building one. Garmin would just need a wider window on the existing `backfillActivities()` call. Polar has no code path to backfill from at all currently (would need new work, if Polar's API even supports it).
+`BACKFILL_DELAY_MS` (default 1000ms) paces requests between users to stay under each vendor's rate limits.
 
-## Gotcha: compose changes need a recreate, not a restart
+## Gotcha: compose changes need BOTH a `git pull` on the host AND a recreate, not a restart
 
-`docker compose ... restart` reuses the existing container as-is - it does **not** pick up `dns:` or other container-level compose settings. Use `docker compose ... up -d <service>` to actually recreate it. Bit us after adding a DNS-resolver bypass to `tracking` (Docker's embedded DNS couldn't resolve external hosts like `api.strava.com`) - one replica kept failing with `getaddrinfo EAI_AGAIN` until properly recreated.
+Two distinct things have to both be current for a config change (e.g. the `dns:` block below) to actually take effect:
+1. The **infra repo checkout on the production host** needs `git pull` - the compose file lives there, not in the tracking image. Pulling a new tracking image and recreating the container still uses whatever `docker-compose.yml` is already on disk.
+2. `docker compose ... restart` reuses the existing container as-is - it does **not** pick up `dns:` or other container-level compose settings even if the file on disk is current. Use `docker compose ... up -d <service>` to actually recreate it.
+
+Bit us after adding a DNS-resolver bypass to `tracking` (Docker's embedded DNS couldn't resolve external hosts like `api.strava.com`) - one replica kept failing with `getaddrinfo EAI_AGAIN` until both steps were actually done. To verify it took effect:
+```bash
+docker compose -f composition/production/ui0/docker-compose.yml exec tracking cat /etc/resolv.conf
+docker compose -f composition/production/ui0/docker-compose.yml exec tracking getent hosts www.strava.com
+```
+
+## Gotcha: a merged fix isn't a deployed fix
+
+`c2c_tracking`'s version tag (e.g. `v2.5.2`) is cut from `main` at a point in time - anything merged to `main` afterwards (like a bugfix PR) sits unreleased until someone runs `npm version` and cuts a new tag, then the infra repo's compose file is bumped to that tag and the container is recreated. Seeing an error in prod that matches an already-merged fix almost always means "not deployed yet," not "the fix didn't work" - check `git log <deployed-tag>..main` on `c2c_tracking` before re-diagnosing.
+
+## Gotcha: a failed tracker-status check looks identical to "no tracker connected"
+
+`c2c_ui`'s outing editor (`MapInputRow.vue`) only offers "pick a synced activity" when `GET /users/:id/status` succeeds and reports at least one vendor as `configured`; any error there (401, network, ...) used to be swallowed silently, so it fell back to local-GPX-only with zero indication anything was wrong. This is exactly what made the JWT-secret-mismatch incident above hard to notice from the frontend. Now logged via `console.error` at minimum - check the browser console before assuming "no trackers connected" when a user reports the option missing.
