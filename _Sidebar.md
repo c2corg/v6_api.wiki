@@ -20,5 +20,6 @@
   * [🏎️ Caching strategy](https://github.com/c2corg/v6_api/wiki/Caching-strategy)
   * [💬 Discourse](https://github.com/c2corg/v6_api/wiki/Discourse)
   * [📷 Handling of images](https://github.com/c2corg/v6_api/wiki/Handling-of-images)
+  * [📡 Tracker connections](https://github.com/c2corg/v6_api/wiki/Tracker-Connections)
 * ☠️ Legacy
   * [SSO](https://github.com/c2corg/v6_api/wiki/SSO-SNGM-(pro-montagne))
