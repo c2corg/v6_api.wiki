@@ -39,7 +39,7 @@ echo $API_VERSION
 cd composition/production/api0
 docker-compose config | grep "image: ghcr.io/c2corg/v6_api"   # must show the new version
 docker-compose pull api
-docker-compose exec api touch maintenance_mode.txt   # /health answers 404, HAProxy stops sending requests
+docker-compose exec -T api touch maintenance_mode.txt </dev/null   # /health answers 404, HAProxy stops sending requests; -T and </dev/null keep exec from swallowing the rest of a pasted block
 sleep 10                                              # let HAProxy mark it DOWN and in-flight requests finish
 docker-compose up -d --no-deps api                   # recreate only the api container
 docker-compose ps
@@ -50,14 +50,14 @@ Wait until the backend is UP again on the stats page, then do the same for `api1
 ```
 cd ../api1
 docker-compose pull api
-docker-compose exec api touch maintenance_mode.txt
+docker-compose exec -T api touch maintenance_mode.txt </dev/null
 sleep 10
 docker-compose up -d --no-deps api
 docker-compose ps
 
 cd ../api2
 docker-compose pull api
-docker-compose exec api touch maintenance_mode.txt
+docker-compose exec -T api touch maintenance_mode.txt </dev/null
 sleep 10
 docker-compose up -d --no-deps api
 docker-compose ps
