@@ -1,9 +1,16 @@
 How does it works :
 
-There is no graphical interface to add new SSO keys, connect directly to the postgresql server , example:
+There is no graphical interface to add new SSO keys, connect directly to the postgresql server.
+
+Since v6.30.0, the API stores only the SHA-256 (hex) of each key, never the key itself. Generate a random key, give it to the external service, and store its hash:
 ```
-psql -d c2corg -c "INSERT INTO users.sso_key("domain", "key") VALUES ('pro-montagne', 'mykey');"
+key=$(openssl rand -hex 32)
+echo "$key"   # to send to the external service, through a secure channel
+hash=$(printf '%s' "$key" | sha256sum | cut -d' ' -f1)
+psql -d c2corg -c "INSERT INTO users.sso_key(\"domain\", \"key\") VALUES ('pro-montagne', '$hash');"
 ```
+
+The key cannot be read back from the database: if the external service loses it, generate a new one and replace the hash (`UPDATE users.sso_key SET key = '...' WHERE domain = 'pro-montagne';`). The login tokens of `/sso_login` are stored by hash too.
 
 Now suppose an external service, named *example.com*, want to create/authenticate a user in c2c domain.
 The *example.com* server send a POST request to `/sso_sync` with following data:
