@@ -2,6 +2,10 @@ c2c_tracking (repo `c2corg/c2c_tracking`) handles OAuth linking and activity syn
 
 ## How it works
 
+[![Tracker (c2c_tracking)](https://raw.githubusercontent.com/wiki/c2corg/v6_api/images/architecture/tracker.png)](https://c2corg.github.io/v6_api/architecture/tracker.html)
+
+*Click a diagram to open its interactive version (zoom, search, details, links to the source code).* More diagrams: [[Architecture diagrams]].
+
 **Auth**: c2c_tracking doesn't issue its own JWTs - it verifies tokens signed by v6_api. `TRACKING_JWT_SECRET_KEY` must be set to the *exact same value* as v6_api's `jwt_secret_key` (shared HMAC secret). A mismatch fails every authenticated call (`/users/:id/status`, `/users/:id/activities`) with a real 401 - looks like a CORS problem from the frontend but isn't.
 
 **Sync, per vendor**:

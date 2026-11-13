@@ -1,3 +1,7 @@
+[![Images (c2c_images)](https://raw.githubusercontent.com/wiki/c2corg/v6_api/images/architecture/images.png)](https://c2corg.github.io/v6_api/architecture/images.html)
+
+*Click a diagram to open its interactive version (zoom, search, details, links to the source code).* More diagrams: [[Architecture diagrams]].
+
 Images have a document stored in the database (like other document types). The files are stored in a file storage service hosted on our own servers (e.g. [Ceph](http://docs.ceph.com/docs/master/)).
 
 The image upload will work as follows:

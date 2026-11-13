@@ -1,5 +1,6 @@
 * [🏠 Home](https://github.com/c2corg/v6_api/wiki)
 * [📖 Changelog](https://github.com/c2corg/v6_api/wiki/Changelog)
+* [🗺️ Architecture diagrams](https://github.com/c2corg/v6_api/wiki/Architecture-diagrams)
 * 🛠️ Dev tips
   * [🔗 Modifying dependancy](https://github.com/c2corg/v6_api/wiki/Modifying-a-python-dependency)
   * [🐧 Dev on Linux](https://github.com/c2corg/v6_api/wiki/Development-environment-on-Linux)
